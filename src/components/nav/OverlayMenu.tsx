@@ -12,6 +12,7 @@ const links: MenuLink[] = [
   { label: "Matches", to: "/matches", meta: "Fixtures & results", count: "03" },
   { label: "Standings", to: "/standings", meta: "Points tables & series", count: "07" },
   { label: "Teams & Rosters", to: "/teams", meta: "Squads & player lists", count: "02" },
+  { label: "Players", to: "/players", meta: "Career dashboards", count: "01" },
   { label: "Rankings", to: "/rankings", meta: "ICC team rankings", count: "06" },
   { label: "Venues", to: "/venues", meta: "Stadiums & capacity", count: "04" },
   { label: "Officials", to: "/officials", meta: "Referees & umpires", count: "05" },
