@@ -18,6 +18,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as StandingsRouteImport } from './routes/standings'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as MatchesIndexRouteImport } from './routes/matches.index'
+import { Route as MatchesFixtureIdRouteImport } from './routes/matches.$fixtureId'
 import { Route as PlayersIndexRouteImport } from './routes/players.index'
 import { Route as PlayersPlayerIdRouteImport } from './routes/players.$playerId'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
@@ -68,6 +69,11 @@ const MatchesIndexRoute = MatchesIndexRouteImport.update({
   path: '/matches/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MatchesFixtureIdRoute = MatchesFixtureIdRouteImport.update({
+  id: '/matches/$fixtureId',
+  path: '/matches/$fixtureId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlayersIndexRoute = PlayersIndexRouteImport.update({
   id: '/players/',
   path: '/players/',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
   '/matches/': typeof MatchesIndexRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
   '/matches': typeof MatchesIndexRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
   '/matches/': typeof MatchesIndexRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/standings'
     | '/teams'
+    | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
     | '/matches/'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/standings'
     | '/teams'
+    | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
     | '/matches'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/standings'
     | '/teams'
+    | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
     | '/matches/'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   StandingsRoute: typeof StandingsRoute
   TeamsRoute: typeof TeamsRoute
+  MatchesFixtureIdRoute: typeof MatchesFixtureIdRoute
   PlayersPlayerIdRoute: typeof PlayersPlayerIdRoute
   VenuesVenueIdRoute: typeof VenuesVenueIdRoute
   MatchesIndexRoute: typeof MatchesIndexRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MatchesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/matches/$fixtureId': {
+      id: '/matches/$fixtureId'
+      path: '/matches/$fixtureId'
+      fullPath: '/matches/$fixtureId'
+      preLoaderRoute: typeof MatchesFixtureIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/players/': {
       id: '/players/'
       path: '/players'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   StandingsRoute: StandingsRoute,
   TeamsRoute: TeamsRoute,
+  MatchesFixtureIdRoute: MatchesFixtureIdRoute,
   PlayersPlayerIdRoute: PlayersPlayerIdRoute,
   VenuesVenueIdRoute: VenuesVenueIdRoute,
   MatchesIndexRoute: MatchesIndexRoute,

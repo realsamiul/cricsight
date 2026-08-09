@@ -49,9 +49,14 @@ export function MatchCard({ fixture }: { fixture: Fixture }) {
           {fixture.venue.name}, {fixture.venue.city}
         </span>
         <span className="tabular-nums">{formatStart(fixture.starting_at)}</span>
-        <Link to="/" className="caps ml-auto text-[0.65rem] font-semibold text-navy hover:opacity-70">
+        <Link
+          to="/matches/$fixtureId"
+          params={{ fixtureId: String(fixture.id) }}
+          className="caps ml-auto text-[0.65rem] font-semibold text-navy hover:opacity-70"
+        >
           Match centre →
         </Link>
+
       </div>
     </article>
   );
