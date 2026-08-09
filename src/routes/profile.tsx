@@ -59,7 +59,7 @@ function ProfilePage() {
             matches start.
           </p>
           <Link
-            to="/auth"
+            to="/auth" search={{ next: undefined }}
             className="caps mt-6 inline-block rounded-xl bg-white px-6 py-3 text-[0.7rem] font-bold text-black"
           >
             Sign in / Create account

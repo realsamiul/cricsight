@@ -41,7 +41,7 @@ function ReelsPage() {
           <h1 className="font-logo text-sm tracking-widest text-white">FEED</h1>
           {!user && (
             <Link
-              to="/auth"
+              to="/auth" search={{ next: undefined }}
               className="caps ml-auto rounded-full border border-white/25 px-3 py-1.5 text-[0.6rem] font-semibold text-white/85"
             >
               Sign in to save
