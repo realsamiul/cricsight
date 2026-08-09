@@ -160,3 +160,35 @@
     color: var(--color-foreground);
   }
 }
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  th,
+  button,
+  nav a {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+}
+
+@font-face {
+  font-family: "Sweet Sans Pro";
+  font-style: normal;
+  font-weight: 500;
+  src:
+    local("Sweet Sans Pro"),
+    url("https://fonts.cdnfonts.com/s/31701/SweetSansProMedium.woff") format("woff");
+  font-display: swap;
+}
+
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
