@@ -52,7 +52,10 @@ const cols = [
 ] as const;
 
 function PlayerProfile() {
-  const { player } = Route.useLoaderData();
+  const { playerId } = Route.useParams();
+  const player = playerById(Number(playerId));
+  if (!player) return null;
+
 
   return (
     <main className="min-h-screen bg-background pb-32">
