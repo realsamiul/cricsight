@@ -3,7 +3,7 @@ import { Trophy } from "lucide-react";
 import { innings, matchMeta } from "@/lib/scorecard-data";
 import { InningsPanel } from "@/components/scorecard/InningsPanel";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/scorecard")({
   head: () => ({
     meta: [
       { title: "Live Cricket Scorecard — WF vs MINY Match Centre" },
