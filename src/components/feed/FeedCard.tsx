@@ -94,7 +94,7 @@ export function FeedCard({
                 </button>
               ) : (
                 <Link
-                  to="/auth"
+                  to="/auth" search={{ next: undefined }}
                   aria-label="Sign in to bookmark"
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-200 hover:bg-white/25 active:scale-90"
                 >

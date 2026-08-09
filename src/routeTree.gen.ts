@@ -15,6 +15,7 @@ import { Route as OfficialsRouteImport } from './routes/officials'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ScorecardRouteImport } from './routes/scorecard'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as StandingsRouteImport } from './routes/standings'
 import { Route as TeamsRouteImport } from './routes/teams'
@@ -53,6 +54,11 @@ const RankingsRoute = RankingsRouteImport.update({
 const ReelsRoute = ReelsRouteImport.update({
   id: '/reels',
   path: '/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScorecardRoute = ScorecardRouteImport.update({
+  id: '/scorecard',
+  path: '/scorecard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RankingsRoute: typeof RankingsRoute
   ReelsRoute: typeof ReelsRoute
+  ScorecardRoute: typeof ScorecardRoute
   SearchRoute: typeof SearchRoute
   StandingsRoute: typeof StandingsRoute
   TeamsRoute: typeof TeamsRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/reels'
       fullPath: '/reels'
       preLoaderRoute: typeof ReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scorecard': {
+      id: '/scorecard'
+      path: '/scorecard'
+      fullPath: '/scorecard'
+      preLoaderRoute: typeof ScorecardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RankingsRoute: RankingsRoute,
   ReelsRoute: ReelsRoute,
+  ScorecardRoute: ScorecardRoute,
   SearchRoute: SearchRoute,
   StandingsRoute: StandingsRoute,
   TeamsRoute: TeamsRoute,
