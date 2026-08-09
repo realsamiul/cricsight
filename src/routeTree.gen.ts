@@ -9,12 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as OfficialsRouteImport } from './routes/officials'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ScorecardRouteImport } from './routes/scorecard'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as StandingsRouteImport } from './routes/standings'
 import { Route as TeamsRouteImport } from './routes/teams'
@@ -25,11 +25,6 @@ import { Route as PlayersPlayerIdRouteImport } from './routes/players.$playerId'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
 import { Route as VenuesVenueIdRouteImport } from './routes/venues.$venueId'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -53,6 +48,11 @@ const RankingsRoute = RankingsRouteImport.update({
 const ReelsRoute = ReelsRouteImport.update({
   id: '/reels',
   path: '/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScorecardRoute = ScorecardRouteImport.update({
+  id: '/scorecard',
+  path: '/scorecard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -102,12 +102,12 @@ const VenuesVenueIdRoute = VenuesVenueIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/officials': typeof OfficialsRoute
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -119,12 +119,12 @@ export interface FileRoutesByFullPath {
   '/venues/': typeof VenuesIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/officials': typeof OfficialsRoute
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -137,12 +137,12 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/officials': typeof OfficialsRoute
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/reels': typeof ReelsRoute
+  '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
@@ -156,12 +156,12 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/auth'
     | '/officials'
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -173,12 +173,12 @@ export interface FileRouteTypes {
     | '/venues/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/auth'
     | '/officials'
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -190,12 +190,12 @@ export interface FileRouteTypes {
     | '/venues'
   id:
     | '__root__'
-    | '/'
     | '/auth'
     | '/officials'
     | '/profile'
     | '/rankings'
     | '/reels'
+    | '/scorecard'
     | '/search'
     | '/standings'
     | '/teams'
@@ -208,12 +208,12 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   OfficialsRoute: typeof OfficialsRoute
   ProfileRoute: typeof ProfileRoute
   RankingsRoute: typeof RankingsRoute
   ReelsRoute: typeof ReelsRoute
+  ScorecardRoute: typeof ScorecardRoute
   SearchRoute: typeof SearchRoute
   StandingsRoute: typeof StandingsRoute
   TeamsRoute: typeof TeamsRoute
@@ -227,13 +227,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -267,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/reels'
       fullPath: '/reels'
       preLoaderRoute: typeof ReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scorecard': {
+      id: '/scorecard'
+      path: '/scorecard'
+      fullPath: '/scorecard'
+      preLoaderRoute: typeof ScorecardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -336,12 +336,12 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   OfficialsRoute: OfficialsRoute,
   ProfileRoute: ProfileRoute,
   RankingsRoute: RankingsRoute,
   ReelsRoute: ReelsRoute,
+  ScorecardRoute: ScorecardRoute,
   SearchRoute: SearchRoute,
   StandingsRoute: StandingsRoute,
   TeamsRoute: TeamsRoute,
