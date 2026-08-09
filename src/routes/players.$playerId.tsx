@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import type { CareerRow } from "@/lib/cricket-types";
 import { PlayerAvatar } from "@/components/scorecard/PlayerAvatar";
 import { BattingPill } from "@/components/cricket/PlayerCard";
 import {
@@ -123,7 +124,7 @@ function PlayerProfile() {
                 </tr>
               </thead>
               <tbody>
-                {player.career.map((row, i) => {
+                {player.career.map((row: CareerRow, i: number) => {
                   const avg = resolvedAverage(row);
                   return (
                     <tr
