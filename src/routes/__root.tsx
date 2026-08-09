@@ -7,11 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomNav } from "../components/nav/BottomNav";
+import { Preloader } from "../components/intro/Preloader";
 
 function NotFoundComponent() {
   return (
@@ -78,11 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Cricket Match Centre" },
+      {
+        name: "description",
+        content: "Live cricket scorecards, reels, rankings and standings in one broadcast-grade app.",
+      },
+      { property: "og:title", content: "Cricket Match Centre" },
+      {
+        property: "og:description",
+        content: "Live cricket scorecards, reels, rankings and standings in one broadcast-grade app.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -117,11 +123,31 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function IntroGate() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("intro-played")) return;
+    setShow(true);
+  }, []);
+
+  if (!show) return null;
+  return (
+    <Preloader
+      onDone={() => {
+        sessionStorage.setItem("intro-played", "1");
+        setShow(false);
+      }}
+    />
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IntroGate />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <BottomNav />
