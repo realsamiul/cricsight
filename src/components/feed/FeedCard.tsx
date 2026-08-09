@@ -23,7 +23,7 @@ export function FeedCard({
   const { label, Icon } = typeMeta[item.type];
 
   return (
-    <section className="relative flex h-full w-full snap-start snap-always items-stretch justify-center px-4 py-4">
+    <section className="relative flex h-full w-full snap-start snap-always items-stretch justify-center px-4 pb-28 pt-24">
       <article className="textured grain-overlay relative flex w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/10 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
         {item.image && (
           <>

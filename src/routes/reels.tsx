@@ -71,9 +71,9 @@ function ReelsPage() {
         </div>
       </header>
 
-      <div className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-y-contain pb-28 pt-24">
+      <div className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-y-contain">
         {items.map((item) => (
-          <div key={item.id} className="h-[calc(100dvh-8rem)]">
+          <div key={item.id} className="h-[100dvh]">
             <FeedCard
               item={item}
               saved={isSaved(item.id)}
