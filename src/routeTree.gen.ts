@@ -22,6 +22,7 @@ import { Route as VenuesRouteImport } from './routes/venues'
 import { Route as PlayersIndexRouteImport } from './routes/players.index'
 import { Route as PlayersPlayerIdRouteImport } from './routes/players.$playerId'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
+import { Route as VenuesVenueIdRouteImport } from './routes/venues.$venueId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +89,11 @@ const VenuesIndexRoute = VenuesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => VenuesRoute,
 } as any)
+const VenuesVenueIdRoute = VenuesVenueIdRouteImport.update({
+  id: '/$venueId',
+  path: '/$venueId',
+  getParentRoute: () => VenuesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/teams': typeof TeamsRoute
   '/venues': typeof VenuesRouteWithChildren
   '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/venues/$venueId': typeof VenuesVenueIdRoute
   '/players/': typeof PlayersIndexRoute
   '/venues/': typeof VenuesIndexRoute
 }
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/venues/$venueId': typeof VenuesVenueIdRoute
   '/players': typeof PlayersIndexRoute
   '/venues': typeof VenuesIndexRoute
 }
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/teams': typeof TeamsRoute
   '/venues': typeof VenuesRouteWithChildren
   '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/venues/$venueId': typeof VenuesVenueIdRoute
   '/players/': typeof PlayersIndexRoute
   '/venues/': typeof VenuesIndexRoute
 }
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/teams'
     | '/venues'
     | '/players/$playerId'
+    | '/venues/$venueId'
     | '/players/'
     | '/venues/'
   fileRoutesByTo: FileRoutesByTo
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/standings'
     | '/teams'
     | '/players/$playerId'
+    | '/venues/$venueId'
     | '/players'
     | '/venues'
   id:
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/teams'
     | '/venues'
     | '/players/$playerId'
+    | '/venues/$venueId'
     | '/players/'
     | '/venues/'
   fileRoutesById: FileRoutesById
@@ -289,14 +301,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VenuesIndexRouteImport
       parentRoute: typeof VenuesRoute
     }
+    '/venues/$venueId': {
+      id: '/venues/$venueId'
+      path: '/$venueId'
+      fullPath: '/venues/$venueId'
+      preLoaderRoute: typeof VenuesVenueIdRouteImport
+      parentRoute: typeof VenuesRoute
+    }
   }
 }
 
 interface VenuesRouteChildren {
+  VenuesVenueIdRoute: typeof VenuesVenueIdRoute
   VenuesIndexRoute: typeof VenuesIndexRoute
 }
 
 const VenuesRouteChildren: VenuesRouteChildren = {
+  VenuesVenueIdRoute: VenuesVenueIdRoute,
   VenuesIndexRoute: VenuesIndexRoute,
 }
 
