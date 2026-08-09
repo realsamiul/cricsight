@@ -9,7 +9,7 @@ const title = "Matches";
 const description = "Live, completed and upcoming fixtures with venue and weather metadata.";
 const tabs = ["ALL", "LIVE", "COMPLETED", "UPCOMING"] as const;
 
-export const Route = createFileRoute("/matches")({
+export const Route = createFileRoute("/matches/")({
   head: () => ({
     meta: [
       { title: `${title} — Cricket Match Centre` },
