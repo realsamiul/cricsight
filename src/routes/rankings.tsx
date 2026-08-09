@@ -1,8 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionPage } from "@/components/nav/SectionPage";
+import { useState } from "react";
+import { PageHeader } from "@/components/cricket/PageHeader";
+import { flagFor, rankings } from "@/lib/cricket-data";
 
-const title = "Rankings";
-const description = "ICC Men's team rankings across formats.";
+const title = "ICC Team Rankings";
+const description = "Men's team rankings by format: position, rating, matches and points.";
+const formats = [
+  { key: "test", label: "Test" },
+  { key: "odi", label: "ODI" },
+  { key: "t20i", label: "T20I" },
+] as const;
 
 export const Route = createFileRoute("/rankings")({
   head: () => ({
@@ -15,12 +22,76 @@ export const Route = createFileRoute("/rankings")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => (
-    <SectionPage
-      eyebrow="ICC"
-      title={title}
-      blurb={description}
-      items={["Item one", "Item two", "Item three", "Item four"]}
-    />
-  ),
+  component: RankingsPage,
 });
+
+function RankingsPage() {
+  const [format, setFormat] = useState<(typeof formats)[number]["key"]>("test");
+  const rows = rankings[format];
+
+  return (
+    <main className="min-h-screen bg-background pb-32">
+      <PageHeader eyebrow="Category 06" title={title} blurb={description}>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {formats.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setFormat(f.key)}
+              className={`caps rounded-full px-4 py-1.5 text-[0.6rem] font-semibold transition-colors ${
+                format === f.key
+                  ? "bg-navy-foreground text-navy"
+                  : "border border-navy-foreground/25 text-navy-foreground/70 hover:text-navy-foreground"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </PageHeader>
+
+      <section className="mx-auto max-w-4xl px-4 py-6">
+        <p className="caps text-[0.6rem] text-muted-foreground">
+          rankings/{format}_men_latest.json
+        </p>
+        <div className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-navy text-navy-foreground">
+                <th className="caps px-3 py-2.5 text-left text-[0.6rem]">Pos</th>
+                <th className="caps px-3 py-2.5 text-left text-[0.6rem]">Team</th>
+                <th className="caps px-3 py-2.5 text-right text-[0.6rem]">M</th>
+                <th className="caps px-3 py-2.5 text-right text-[0.6rem]">Pts</th>
+                <th className="caps px-3 py-2.5 text-right text-[0.6rem]">Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.team_code} className={i % 2 ? "bg-row-alt" : "bg-surface"}>
+                  <td className="px-3 py-3 text-left font-semibold tabular-nums text-card-foreground">
+                    {r.position}
+                  </td>
+                  <td className="px-3 py-3">
+                    <span className="flex items-center gap-2">
+                      <span aria-hidden>{flagFor(r.team_code)}</span>
+                      <span className="caps text-xs font-semibold text-card-foreground">
+                        {r.team_code}
+                      </span>
+                      <span className="hidden text-xs text-muted-foreground sm:inline">
+                        {r.team_name}
+                      </span>
+                    </span>
+                  </td>
+                  <td className="px-3 py-3 text-right tabular-nums text-card-foreground">{r.matches}</td>
+                  <td className="px-3 py-3 text-right tabular-nums text-card-foreground">{r.points}</td>
+                  <td className="px-3 py-3 text-right font-bold tabular-nums text-crimson">
+                    {r.rating}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  );
+}
