@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, PlaySquare, Send, Search, User } from "lucide-react";
 import { useState } from "react";
 import { OverlayMenu } from "./OverlayMenu";
+import { useAuth } from "@/hooks/useAuth";
 
 const items = [
   { to: "/", icon: Home, label: "Feed" },
@@ -12,6 +13,7 @@ const items = [
 
 export function BottomNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // slot order: 0 feed, 1 reels, 2 menu trigger, 3 search, 4 profile
