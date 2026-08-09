@@ -1,4 +1,4 @@
-type Props = { name: string; src?: string; className?: string };
+type Props = { name: string; src?: string | undefined; className?: string | undefined };
 
 export function PlayerAvatar({ name, src, className = "h-9 w-9" }: Props) {
   const initials = name
