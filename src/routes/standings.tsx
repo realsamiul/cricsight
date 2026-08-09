@@ -98,7 +98,7 @@ function StandingsPage() {
               </tr>
             </thead>
             <tbody>
-              {standings.map((r, i) => (
+              {rows.map((r, i) => (
                 <tr key={r.team_id} className={i % 2 ? "bg-row-alt" : "bg-surface"}>
                   <td className="px-3 py-3 font-semibold tabular-nums text-card-foreground">
                     {r.position}
