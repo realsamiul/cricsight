@@ -60,12 +60,21 @@ export function BottomNav() {
           <Link to="/search" aria-label="Search" className={iconClass}>
             <Search className="h-6 w-6" />
           </Link>
-          <Link to="/profile" aria-label="Profile" className={iconClass}>
+          <Link to="/profile" aria-label={user ? "Your profile" : "Sign in"} className={iconClass}>
             <span className="relative">
-              <User className="h-6 w-6" />
-              <span className="absolute -bottom-0.5 -right-1 h-2 w-2 rounded-full bg-crimson ring-2 ring-black/40" />
+              {user ? (
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[0.55rem] font-bold text-white">
+                  {(user.email ?? "?").slice(0, 2).toUpperCase()}
+                </span>
+              ) : (
+                <User className="h-6 w-6" />
+              )}
+              {!user && (
+                <span className="absolute -bottom-0.5 -right-1 h-2 w-2 rounded-full bg-crimson ring-2 ring-black/40" />
+              )}
             </span>
           </Link>
+
         </nav>
       </div>
     </>
