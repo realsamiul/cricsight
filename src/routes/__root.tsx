@@ -124,11 +124,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function IntroGate() {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
 
   useEffect(() => {
-    if (sessionStorage.getItem("intro-played")) return;
-    setShow(true);
+    if (sessionStorage.getItem("intro-played")) setShow(false);
   }, []);
 
   if (!show) return null;
