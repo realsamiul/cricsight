@@ -35,7 +35,7 @@ export function BottomNav() {
           {/* sliding active indicator */}
           <span
             aria-hidden
-            className="absolute left-2 top-2 h-14 w-14 rounded-full bg-white/12 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="absolute left-2 top-2 h-14 w-14 rounded-full bg-white/12 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ transform: `translateX(calc(${active} * (3.5rem + 0.25rem)))` }}
           />
 

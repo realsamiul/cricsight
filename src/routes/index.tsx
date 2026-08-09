@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
 
 function ScorecardPage() {
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-32">
       <header className="bg-navy text-navy-foreground">
         <div className="mx-auto max-w-4xl px-4 py-8 text-center">
           <p className="caps text-[0.7rem] opacity-80">{matchMeta.venue}</p>
