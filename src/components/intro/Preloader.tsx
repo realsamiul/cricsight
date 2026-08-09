@@ -22,8 +22,33 @@ const TOTAL_MS = FRAMES.length * FRAME_MS;
 export function Preloader({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  // Wait until all frames are decoded so the reel never cuts to black.
+  useEffect(() => {
+    let cancelled = false;
+    const fallback = window.setTimeout(() => !cancelled && setReady(true), 2500);
+    Promise.all(
+      FRAMES.map(
+        (frame) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve();
+            img.onerror = () => resolve();
+            img.src = frame.src;
+          }),
+      ),
+    ).then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   useEffect(() => {
+    if (!ready) return;
     const stopAudio = startCrowdAmbience(TOTAL_MS + OUT_MS);
     const timers: number[] = [];
 
@@ -38,7 +63,8 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       timers.forEach(window.clearTimeout);
       stopAudio();
     };
-  }, [onDone]);
+  }, [onDone, ready]);
+
 
   return (
     <div
