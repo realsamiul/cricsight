@@ -121,7 +121,7 @@ function PlayerProfile() {
               <span aria-hidden className="text-base">
                 {flagFor(teamForPlayer(player)?.code ?? "")}
               </span>
-              {player.team.name} · {teamForPlayer(player)?.code ?? ""}
+              {teamForPlayer(player)?.name ?? "—"} · {teamForPlayer(player)?.code ?? ""}
             </p>
           </div>
         </div>
