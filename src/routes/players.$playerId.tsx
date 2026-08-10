@@ -4,10 +4,13 @@ import { PlayerAvatar } from "@/components/scorecard/PlayerAvatar";
 import { BattingPill } from "@/components/cricket/PlayerCard";
 import {
   ageFrom,
+  battingHand,
+  flagFor,
   groupName,
   hasCareer,
   playerById,
-  resolvedAverage,
+  resolvedBattingAverage,
+  teamForPlayer,
 } from "@/lib/cricket-data";
 
 export const Route = createFileRoute("/players/$playerId")({
@@ -15,7 +18,7 @@ export const Route = createFileRoute("/players/$playerId")({
     const p = playerById(Number(params.playerId));
     const title = p ? `${p.fullname} — Career Dashboard` : "Player — Cricket Match Centre";
     const description = p
-      ? `${p.fullname}: ${groupName(p.position.name)} for ${p.team.name}. Multi-format career batting and bowling aggregates.`
+      ? `${p.fullname}: ${groupName(p.position.name)} for ${teamForPlayer(p)?.name ?? "—"}. Multi-format career batting and bowling aggregates.`
       : "Player career dashboard.";
     return {
       meta: [
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/players/$playerId")({
                 name: p.fullname,
                 jobTitle: p.position.name,
                 ...(p.image_path ? { image: p.image_path } : {}),
-                affiliation: { "@type": "SportsTeam", name: p.team.name },
+                affiliation: { "@type": "SportsTeam", name: teamForPlayer(p)?.name ?? "Unknown" },
               }),
             },
           ]
@@ -65,15 +68,21 @@ const cols = [
   ["M", "matches"],
   ["I", "innings"],
   ["Runs", "runs_scored"],
-  ["HS", "highest_inning_score"],
+  ["HS", "highest_innings"],
   ["Avg", "average"],
   ["SR", "strike_rate"],
-  ["50", "fifties"],
-  ["100", "hundreds"],
+  ["50", "fifty"],
+  ["100", "hundred"],
   ["Wkts", "wickets"],
-  ["Econ", "econ_rate"],
-  ["Ct", "catches"],
+  ["Econ", "econ"],
 ] as const;
+
+const cellValue = (row: CareerRow, key: (typeof cols)[number][1]): number => {
+  if (key === "matches") return row.matches;
+  if (key === "wickets") return row.bowling.wickets;
+  if (key === "econ") return row.bowling.econ;
+  return row.batting[key];
+};
 
 function PlayerProfile() {
   const { playerId } = Route.useParams();
@@ -88,7 +97,7 @@ function PlayerProfile() {
           aria-hidden
           className="pointer-events-none absolute -right-6 top-2 select-none font-logo text-[6rem] leading-none text-navy-foreground/5 sm:text-[9rem]"
         >
-          {player.team.code}
+          {teamForPlayer(player)?.code ?? ""}
         </span>
 
         <Link to="/teams" className="caps text-[0.65rem] opacity-60 hover:opacity-100">
@@ -98,7 +107,7 @@ function PlayerProfile() {
         <div className="relative mt-6 flex items-end gap-4">
           <PlayerAvatar
             name={player.fullname}
-            src={player.image_path}
+            src={player.image_path ?? undefined}
             className="h-24 w-24 text-lg ring-2 ring-navy-foreground/20"
           />
           <div className="min-w-0">
@@ -110,15 +119,15 @@ function PlayerProfile() {
             </h1>
             <p className="mt-1 flex items-center gap-2 text-xs opacity-70">
               <span aria-hidden className="text-base">
-                {player.team.flag}
+                {flagFor(teamForPlayer(player)?.code ?? "")}
               </span>
-              {player.team.name} · {player.team.code}
+              {player.team.name} · {teamForPlayer(player)?.code ?? ""}
             </p>
           </div>
         </div>
 
         <div className="relative mt-5 flex flex-wrap gap-2">
-          <BattingPill style={player.battingstyle} />
+          <BattingPill style={battingHand(player.battingstyle)} />
           {player.bowlingstyle && (
             <span className="caps rounded-md bg-navy-foreground/12 px-2 py-0.5 text-[0.55rem] font-semibold">
               {player.bowlingstyle}
@@ -152,7 +161,7 @@ function PlayerProfile() {
               </thead>
               <tbody>
                 {player.career.map((row: CareerRow, i: number) => {
-                  const avg = resolvedAverage(row);
+                  const avg = resolvedBattingAverage(row.batting);
                   return (
                     <tr
                       key={row.type}
@@ -173,7 +182,7 @@ function PlayerProfile() {
                             ? avg === null
                               ? "—"
                               : avg.toFixed(2)
-                            : (row[key] as number) || (row[key] === 0 ? "0" : "—")}
+                            : cellValue(row, key) || (cellValue(row, key) === 0 ? "0" : "—")}
                         </td>
                       ))}
                     </tr>

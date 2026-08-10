@@ -3,10 +3,10 @@ import { PlayerAvatar } from "./PlayerAvatar";
 
 function extrasLine(e: Extras) {
   const parts: string[] = [];
-  if (e.b) parts.push(`${e.b}b`);
-  if (e.lb) parts.push(`${e.lb}lb`);
-  if (e.nb) parts.push(`${e.nb}nb`);
-  if (e.wd) parts.push(`${e.wd}wd`);
+  if (e.bye) parts.push(`${e.bye}b`);
+  if (e.leg_bye) parts.push(`${e.leg_bye}lb`);
+  if (e.noball) parts.push(`${e.noball}nb`);
+  if (e.wide) parts.push(`${e.wide}wd`);
   return `${e.total}${parts.length ? ` (${parts.join(", ")})` : ""}`;
 }
 

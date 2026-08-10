@@ -13,6 +13,8 @@ export type Batter = {
   four_x: number;
   six_x: number;
   dots?: number;
+  fow_score?: number | null;
+  fow_balls?: number | null; // W5: pre-rounded to 1dp
 };
 
 export type Bowler = {
@@ -40,10 +42,10 @@ export type FallOfWicket = {
 
 export type Extras = {
   total: number;
-  b?: number;
-  lb?: number;
-  nb?: number;
-  wd?: number;
+  bye?: number;
+  leg_bye?: number;
+  noball?: number;
+  wide?: number;
 };
 
 export type Innings = {
