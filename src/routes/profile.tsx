@@ -211,7 +211,7 @@ function ProfilePage() {
                   <div className="min-w-0 flex-1">
                     <p className="caps text-sm font-semibold text-card-foreground">{label}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {f.format} · {f.venue.name}
+                      {f.type} · {f.venue?.name}
                     </p>
                   </div>
                   <button

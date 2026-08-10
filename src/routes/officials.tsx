@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/cricket/PageHeader";
 import {
   countries,
   officialRoleLabels,
-  officials,
+  mockOfficials as officials,
   rolesForOfficial,
   type OfficialRole,
 } from "@/lib/gcs-data";

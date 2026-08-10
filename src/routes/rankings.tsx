@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader } from "@/components/cricket/PageHeader";
-import { flagFor, rankings } from "@/lib/cricket-data";
+import { flagFor, rankings, teamById } from "@/lib/cricket-data";
 
 const title = "ICC Team Rankings";
 const description = "Men's team rankings by format: position, rating, matches and points.";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/rankings")({
 
 function RankingsPage() {
   const [format, setFormat] = useState<(typeof formats)[number]["key"]>("test");
-  const rows = rankings[format];
+  const rows = rankings[format].data[0]?.team ?? [];
 
   return (
     <main className="min-h-screen bg-background pb-32">
@@ -66,18 +66,18 @@ function RankingsPage() {
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={r.team_code} className={i % 2 ? "bg-row-alt" : "bg-surface"}>
+                <tr key={r.code} className={i % 2 ? "bg-row-alt" : "bg-surface"}>
                   <td className="px-3 py-3 text-left font-semibold tabular-nums text-card-foreground">
                     {r.position}
                   </td>
                   <td className="px-3 py-3">
                     <span className="flex items-center gap-2">
-                      <span aria-hidden>{flagFor(r.team_code)}</span>
+                      <span aria-hidden>{flagFor(r.code)}</span>
                       <span className="caps text-xs font-semibold text-card-foreground">
-                        {r.team_code}
+                        {r.code}
                       </span>
                       <span className="hidden text-xs text-muted-foreground sm:inline">
-                        {r.team_name}
+                        {teamById(r.id)?.name ?? r.code}
                       </span>
                     </span>
                   </td>

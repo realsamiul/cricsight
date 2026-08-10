@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/cricket/PageHeader";
 import { PlayerCard } from "@/components/cricket/PlayerCard";
-import { players, squadFor, teams } from "@/lib/cricket-data";
+import { brandingFor, players, squadFor, teams } from "@/lib/cricket-data";
 
 const title = "Teams & Rosters";
 const description = "Team bios, branding and season squads resolved from the id registry.";
-const SEASON = 2026;
+const SEASON = 1806;
 
 export const Route = createFileRoute("/teams")({
   head: () => ({
@@ -45,6 +45,7 @@ function TeamsPage() {
 
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
         {teams.map((team) => {
+          const brand = brandingFor(team.code);
           const squad = squadFor(SEASON, team.id);
           const roster = (squad?.player_ids ?? [])
             .map((id) => players.find((p) => p.id === id))
@@ -58,7 +59,7 @@ function TeamsPage() {
               <div
                 className="flex items-center gap-4 p-5"
                 style={{
-                  background: `linear-gradient(120deg, ${team.colors.primary}, ${team.colors.secondary})`,
+                  background: `linear-gradient(120deg, ${brand.primary}, ${brand.secondary})`,
                 }}
               >
                 <span
@@ -70,10 +71,10 @@ function TeamsPage() {
                 <div className="min-w-0 text-white">
                   <h2 className="caps text-xl font-bold">{team.name}</h2>
                   <p className="text-[0.7rem] opacity-85">
-                    Founded {team.founded} · {team.home_venue}
+                    Founded {brand.founded} · {brand.home_venue}
                   </p>
                   <div className="mt-2 flex gap-2 text-[0.6rem]">
-                    {[team.colors.primary, team.colors.secondary].map((hex) => (
+                    {[brand.primary, brand.secondary].map((hex) => (
                       <span
                         key={hex}
                         className="rounded-md bg-black/25 px-2 py-0.5 font-mono uppercase"

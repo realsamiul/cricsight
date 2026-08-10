@@ -22,7 +22,7 @@ export const innings: Innings[] = [
     runRate: 8.75,
     boundaries4: 11,
     boundaries6: 9,
-    extras: { total: 5, wd: 3, lb: 2 },
+    extras: { total: 5, wide: 3, leg_bye: 2 },
     didNotBat: ["Lockie Ferguson", "Mukhtar Ahmed", "Ian Holland", "Saurabh Netravalkar"],
     batters: [
       { id: "b1", name: "Mitchell Owen", hand: "RHB", dismissal: "c Monank Patel b Trent Boult", score: 0, ball: 1, four_x: 0, six_x: 0, dots: 1 },
@@ -59,7 +59,7 @@ export const innings: Innings[] = [
     runRate: 9.0,
     boundaries4: 14,
     boundaries6: 8,
-    extras: { total: 9, wd: 5, lb: 2, nb: 1, b: 1 },
+    extras: { total: 9, wide: 5, leg_bye: 2, noball: 1, bye: 1 },
     didNotBat: ["Trent Boult", "Tajinder Singh", "Nosthush Kenjige"],
     batters: [
       { id: "m1", name: "Monank Patel", keeper: true, hand: "RHB", dismissal: "c Glenn Phillips b Lockie Ferguson", score: 24, ball: 17, four_x: 3, six_x: 1, dots: 6 },
