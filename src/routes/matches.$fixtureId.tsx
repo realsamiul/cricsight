@@ -106,7 +106,12 @@ function MatchDetail() {
             <span className="caps text-[0.6rem] opacity-60">{fixture.league}</span>
           </div>
 
+          <h1 className="caps mt-4 text-2xl font-bold leading-tight sm:text-3xl">
+            {fixture.localteam.name} v {fixture.visitorteam.name}
+          </h1>
+
           <div className="mt-5 space-y-2">
+
             {[fixture.localteam, fixture.visitorteam].map((t) => (
               <div key={t.code} className="flex items-center gap-3">
                 <span aria-hidden className="text-xl">
