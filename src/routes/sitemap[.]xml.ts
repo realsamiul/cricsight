@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { fixtures, players } from "@/lib/cricket-data";
-import { venues } from "@/lib/gcs-data";
+import { mockVenues as venues } from "@/lib/gcs-data";
 
 const BASE_URL = "https://architect-ai-ui.lovable.app";
 

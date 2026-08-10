@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Lightbulb, MapPin, Users } from "lucide-react";
 import { PageHeader } from "@/components/cricket/PageHeader";
-import { countries, venues } from "@/lib/gcs-data";
+import { countries, mockVenues as venues } from "@/lib/gcs-data";
 
 const title = "Venues";
 const description = "Stadium details, capacity, floodlights and pitch profiles.";

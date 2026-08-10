@@ -7,11 +7,11 @@ import { StatusPill } from "@/components/cricket/MatchCard";
 import { DataHealthBadge } from "@/components/cricket/DataHealthBadge";
 import { fixtures, flagFor, formatStart } from "@/lib/cricket-data";
 import {
-  deliveries,
+  mockDeliveries,
   fixtureOfficials,
   officialById,
   officialRoleLabels,
-  partnerships,
+  mockPartnerships,
   type OfficialRole,
 } from "@/lib/gcs-data";
 
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/matches/$fixtureId")({
       ? `${f.localteam.name} v ${f.visitorteam.name} — Live Commentary`
       : "Match — Cricket Match Centre";
     const description = f
-      ? `${f.stage} at ${f.venue.name}, ${f.venue.city}. Ball-by-ball timeline, partnerships and match officials.`
+      ? `${f.type} at ${f.venue?.name ?? "venue TBC"}, ${f.venue?.city ?? ""}. Ball-by-ball timeline, partnerships and match officials.`
       : "Match detail.";
     return {
       meta: [
@@ -65,8 +65,8 @@ export const Route = createFileRoute("/matches/$fixtureId")({
                 })),
                 location: {
                   "@type": "Place",
-                  name: f.venue.name,
-                  address: { "@type": "PostalAddress", addressLocality: f.venue.city },
+                  name: f.venue?.name ?? "TBC",
+                  address: { "@type": "PostalAddress", addressLocality: f.venue?.city ?? "" },
                 },
               }),
             },
@@ -101,9 +101,9 @@ function MatchDetail() {
           <div className="mt-4 flex items-center gap-2">
             <StatusPill status={fixture.status} />
             <span className="caps rounded-md bg-navy-foreground/15 px-2 py-1 text-[0.6rem] font-semibold">
-              {fixture.format}
+              {fixture.type}
             </span>
-            <span className="caps text-[0.6rem] opacity-60">{fixture.league}</span>
+            <span className="caps text-[0.6rem] opacity-60">{fixture._canonical_id ?? "Uncatalogued fixture"}</span>
           </div>
 
           <h1 className="caps mt-4 text-2xl font-bold leading-tight sm:text-3xl">
@@ -131,7 +131,7 @@ function MatchDetail() {
           <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.7rem] opacity-70">
             <span className="flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5" />
-              {fixture.venue.name}, {fixture.venue.city}
+              {fixture.venue?.name ?? "Venue TBC"}{fixture.venue ? `, ${fixture.venue.city}` : ""}
             </span>
             <span className="tabular-nums">{formatStart(fixture.starting_at)}</span>
           </p>
@@ -158,8 +158,8 @@ function MatchDetail() {
         <DataHealthBadge entityKey={`fixture-${fixture.id}`} />
 
         <div className="mt-4">
-          {tab === "BALL BY BALL" && <BallTimeline deliveries={deliveries} />}
-          {tab === "PARTNERSHIPS" && <PartnershipsTab items={partnerships} />}
+          {tab === "BALL BY BALL" && <BallTimeline deliveries={mockDeliveries} />}
+          {tab === "PARTNERSHIPS" && <PartnershipsTab items={mockPartnerships} />}
           {tab === "OFFICIALS" && (
             <div className="grid gap-3 sm:grid-cols-2">
               {offs ? (

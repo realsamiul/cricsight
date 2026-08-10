@@ -1,227 +1,463 @@
 import type {
   Fixture,
   Player,
-  RankingRow,
+  RankingTeamRow,
   SeriesMeta,
-  Squad,
   StandingRow,
   Team,
 } from "./cricket-types";
 
+// ─── flagFor: all 12 ICC Full Members ─────────────────────────────────────────
+export const flagFor = (code: string): string =>
+  ({
+    BAN: "🇧🇩",
+    IND: "🇮🇳",
+    PAK: "🇵🇰",
+    AUS: "🇦🇺",
+    ENG: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    NZ: "🇳🇿",
+    SA: "🇿🇦",
+    SL: "🇱🇰",
+    WI: "🇯🇲",
+    ZIM: "🇿🇼",
+    AFG: "🇦🇫",
+    IRE: "🇮🇪",
+    ICC: "🏏",
+  })[code] ?? "🏳️";
+
+// ─── All 12 Full Member teams ─────────────────────────────────────────────────
 export const teams: Team[] = [
-  {
-    id: 1,
-    name: "England",
-    code: "ENG",
-    national_team: true,
-    colors: { primary: "#1d3ba8", secondary: "#cf142b" },
-    founded: 1877,
-    home_venue: "Lord's, London",
-  },
-  {
-    id: 2,
-    name: "India",
-    code: "IND",
-    national_team: true,
-    colors: { primary: "#0d3b8f", secondary: "#ff9933" },
-    founded: 1932,
-    home_venue: "Narendra Modi Stadium, Ahmedabad",
-  },
-  {
-    id: 3,
-    name: "Australia",
-    code: "AUS",
-    national_team: true,
-    colors: { primary: "#115740", secondary: "#f5c518" },
-    founded: 1877,
-    home_venue: "MCG, Melbourne",
-  },
-  {
-    id: 4,
-    name: "South Africa",
-    code: "SA",
-    national_team: true,
-    colors: { primary: "#007749", secondary: "#ffb612" },
-    founded: 1889,
-    home_venue: "Newlands, Cape Town",
-  },
+  { id: 18, code: "BAN", name: "Bangladesh", national_team: true, image_path: null },
+  { id: 2, code: "IND", name: "India", national_team: true, image_path: null },
+  { id: 8, code: "PAK", name: "Pakistan", national_team: true, image_path: null },
+  { id: 1, code: "ENG", name: "England", national_team: true, image_path: null },
+  { id: 3, code: "AUS", name: "Australia", national_team: true, image_path: null },
+  { id: 5, code: "NZ", name: "New Zealand", national_team: true, image_path: null },
+  { id: 4, code: "SA", name: "South Africa", national_team: true, image_path: null },
+  { id: 6, code: "SL", name: "Sri Lanka", national_team: true, image_path: null },
+  { id: 7, code: "WI", name: "West Indies", national_team: true, image_path: null },
+  { id: 9, code: "ZIM", name: "Zimbabwe", national_team: true, image_path: null },
+  { id: 10, code: "AFG", name: "Afghanistan", national_team: true, image_path: null },
+  { id: 11, code: "IRE", name: "Ireland", national_team: true, image_path: null },
 ];
 
-export const flagFor = (code: string) =>
-  ({ ENG: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", IND: "🇮🇳", AUS: "🇦🇺", SA: "🇿🇦", NZ: "🇳🇿", PAK: "🇵🇰" })[code] ?? "🏳️";
-
+// ─── BAN-first players — id = Sportmonks sm_id ───────────────────────────────
+// career uses nested batting{} / bowling{} — NOT flat fields on the player object
 export const players: Player[] = [
   {
-    id: 101,
-    fullname: "Joseph Edward Root",
-    firstname: "Joe",
-    lastname: "Root",
-    dateofbirth: "1990-12-30",
+    _canonical_id: "player:tamim-iqbal",
+    _source: "sportmonks",
+    _source_id: 256,
+    id: 256,
+    fullname: "Tamim Iqbal Khan",
+    firstname: "Tamim",
+    lastname: "Iqbal",
+    dateofbirth: "1989-03-20",
+    gender: "Male",
+    battingstyle: "Left-hand bat",
+    bowlingstyle: null,
     position: { name: "Batsman" },
-    battingstyle: "RHB",
-    bowlingstyle: "Right-arm offbreak",
-    team: { id: 1, code: "ENG", name: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    image_path: null,
+    country_id: 18,
+    updated_at: "2026-08-01T00:00:00Z",
     career: [
-      { type: "Test/5day", season_id: 2026, team_id: 1, matches: 152, innings: 279, runs_scored: 12972, highest_inning_score: 262, average: 50.8, strike_rate: 56.1, fifties: 64, hundreds: 34, wickets: 71, bowling_average: 47.2, econ_rate: 3.6, catches: 202 },
-      { type: "ODI", season_id: 2026, team_id: 1, matches: 171, innings: 160, runs_scored: 6522, highest_inning_score: 133, average: 0, strike_rate: 86.9, fifties: 39, hundreds: 16, wickets: 26, bowling_average: 55.1, econ_rate: 5.6, catches: 84 },
-      { type: "T20I", season_id: 2026, team_id: 1, matches: 32, innings: 30, runs_scored: 893, highest_inning_score: 90, average: 35.7, strike_rate: 126.3, fifties: 5, hundreds: 0, wickets: 6, bowling_average: 39.5, econ_rate: 7.9, catches: 15 },
-      { type: "First-class", season_id: 2026, team_id: 1, matches: 231, innings: 402, runs_scored: 18140, highest_inning_score: 262, average: 49.1, strike_rate: 57.4, fifties: 92, hundreds: 47, wickets: 107, bowling_average: 45.9, econ_rate: 3.5, catches: 268 },
+      {
+        type: "Test/5day",
+        season_id: 1806,
+        team_id: 18,
+        matches: 70,
+        batting: { runs_scored: 5134, innings: 126, not_out: 2, average: 41.4, strike_rate: 53.1, highest_innings: 206, hundred: 10, fifty: 31, four_x: 664, six_x: 28 },
+        bowling: { overs: 2, runs: 18, wickets: 0, average: 0, econ: 9.0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
+      {
+        type: "ODI",
+        season_id: 1806,
+        team_id: 18,
+        matches: 243,
+        batting: { runs_scored: 8357, innings: 240, not_out: 13, average: 36.8, strike_rate: 81.1, highest_innings: 158, hundred: 14, fifty: 56, four_x: 939, six_x: 104 },
+        bowling: { overs: 0, runs: 0, wickets: 0, average: 0, econ: 0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
+      {
+        type: "T20I",
+        season_id: 1806,
+        team_id: 18,
+        matches: 78,
+        batting: { runs_scored: 1758, innings: 77, not_out: 7, average: 25.1, strike_rate: 116.4, highest_innings: 103, hundred: 1, fifty: 7, four_x: 171, six_x: 57 },
+        bowling: { overs: 0, runs: 0, wickets: 0, average: 0, econ: 0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
     ],
   },
   {
-    id: 102,
-    fullname: "Benjamin Andrew Stokes",
-    firstname: "Ben",
-    lastname: "Stokes",
-    dateofbirth: "1991-06-04",
+    _canonical_id: "player:shakib-al-hasan",
+    _source: "sportmonks",
+    _source_id: 258,
+    id: 258,
+    fullname: "Shakib Al Hasan",
+    firstname: "Shakib",
+    lastname: "Al Hasan",
+    dateofbirth: "1987-03-24",
+    gender: "Male",
+    battingstyle: "Left-hand bat",
+    bowlingstyle: "Slow left-arm orthodox",
     position: { name: "Allrounder" },
-    battingstyle: "LHB",
-    bowlingstyle: "Right-arm fast-medium",
-    team: { id: 1, code: "ENG", name: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    image_path: null,
+    country_id: 18,
+    updated_at: "2026-08-01T00:00:00Z",
     career: [
-      { type: "Test/5day", season_id: 2026, team_id: 1, matches: 108, innings: 195, runs_scored: 6725, highest_inning_score: 258, average: 35.9, strike_rate: 58.3, fifties: 32, hundreds: 13, wickets: 203, bowling_average: 32.1, econ_rate: 3.5, catches: 116 },
-      { type: "ODI", season_id: 2026, team_id: 1, matches: 114, innings: 101, runs_scored: 3463, highest_inning_score: 182, average: 39.3, strike_rate: 95.1, fifties: 21, hundreds: 3, wickets: 74, bowling_average: 42.4, econ_rate: 6.1, catches: 55 },
-      { type: "T20I", season_id: 2026, team_id: 1, matches: 43, innings: 37, runs_scored: 585, highest_inning_score: 47, average: 21.6, strike_rate: 134.4, fifties: 0, hundreds: 0, wickets: 26, bowling_average: 33.8, econ_rate: 8.5, catches: 21 },
+      {
+        type: "Test/5day",
+        season_id: 1806,
+        team_id: 18,
+        matches: 71,
+        batting: { runs_scored: 4734, innings: 116, not_out: 8, average: 43.8, strike_rate: 60.2, highest_innings: 217, hundred: 5, fifty: 33, four_x: 580, six_x: 44 },
+        bowling: { overs: 2590, runs: 7085, wickets: 246, average: 28.8, econ: 2.7, strike_rate: 63.2, best_wickets: 7, best_runs: 36, fourwickets: 15, fivewickets: 8, ten_wickets: 1, fow_balls: 0 },
+      },
+      {
+        type: "ODI",
+        season_id: 1806,
+        team_id: 18,
+        matches: 248,
+        batting: { runs_scored: 7476, innings: 228, not_out: 26, average: 37.0, strike_rate: 82.0, highest_innings: 134, hundred: 9, fifty: 55, four_x: 729, six_x: 148 },
+        bowling: { overs: 2124, runs: 9088, wickets: 315, average: 28.8, econ: 4.3, strike_rate: 40.5, best_wickets: 5, best_runs: 29, fourwickets: 14, fivewickets: 1, ten_wickets: 0, fow_balls: 0 },
+      },
+      {
+        type: "T20I",
+        season_id: 1806,
+        team_id: 18,
+        matches: 129,
+        batting: { runs_scored: 2386, innings: 113, not_out: 20, average: 25.6, strike_rate: 123.5, highest_innings: 84, hundred: 0, fifty: 14, four_x: 196, six_x: 71 },
+        bowling: { overs: 462, runs: 3366, wickets: 142, average: 23.7, econ: 7.3, strike_rate: 19.5, best_wickets: 5, best_runs: 20, fourwickets: 6, fivewickets: 1, ten_wickets: 0, fow_balls: 0 },
+      },
     ],
   },
   {
-    id: 103,
-    fullname: "Jasprit Jasbirsingh Bumrah",
-    firstname: "Jasprit",
-    lastname: "Bumrah",
-    dateofbirth: "1993-12-06",
-    position: { name: "Bowler" },
-    battingstyle: "RHB",
-    bowlingstyle: "Right-arm fast",
-    team: { id: 2, code: "IND", name: "India", flag: "🇮🇳" },
-    career: [
-      { type: "Test/5day", season_id: 2026, team_id: 2, matches: 45, innings: 85, runs_scored: 402, highest_inning_score: 34, average: 7.1, strike_rate: 42.5, fifties: 0, hundreds: 0, wickets: 205, bowling_average: 19.4, econ_rate: 2.8, catches: 12 },
-      { type: "ODI", season_id: 2026, team_id: 2, matches: 89, innings: 88, runs_scored: 63, highest_inning_score: 10, average: 5.2, strike_rate: 56.2, fifties: 0, hundreds: 0, wickets: 149, bowling_average: 23.6, econ_rate: 4.6, catches: 20 },
-      { type: "T20I", season_id: 2026, team_id: 2, matches: 70, innings: 68, runs_scored: 12, highest_inning_score: 7, average: 3.0, strike_rate: 60.0, fifties: 0, hundreds: 0, wickets: 89, bowling_average: 17.7, econ_rate: 6.3, catches: 14 },
-    ],
-  },
-  {
-    id: 104,
-    fullname: "Jos Charles Buttler",
-    firstname: "Jos",
-    lastname: "Buttler",
-    dateofbirth: "1990-09-08",
+    _canonical_id: "player:mushfiqur-rahim",
+    _source: "sportmonks",
+    _source_id: 259,
+    id: 259,
+    fullname: "Mushfiqur Rahim",
+    firstname: "Mushfiqur",
+    lastname: "Rahim",
+    dateofbirth: "1987-06-09",
+    gender: "Male",
+    battingstyle: "Right-hand bat",
+    bowlingstyle: null,
     position: { name: "Wicketkeeper" },
-    battingstyle: "RHB",
-    team: { id: 1, code: "ENG", name: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    image_path: null,
+    country_id: 18,
+    updated_at: "2026-08-01T00:00:00Z",
     career: [
-      { type: "ODI", season_id: 2026, team_id: 1, matches: 181, innings: 156, runs_scored: 5251, highest_inning_score: 162, average: 40.1, strike_rate: 118.2, fifties: 26, hundreds: 11, wickets: 0, bowling_average: 0, econ_rate: 0, catches: 231 },
-      { type: "T20I", season_id: 2026, team_id: 1, matches: 132, innings: 124, runs_scored: 3625, highest_inning_score: 101, average: 35.2, strike_rate: 145.5, fifties: 24, hundreds: 1, wickets: 0, bowling_average: 0, econ_rate: 0, catches: 78 },
+      {
+        type: "Test/5day",
+        season_id: 1806,
+        team_id: 18,
+        matches: 90,
+        batting: { runs_scored: 5693, innings: 159, not_out: 12, average: 38.7, strike_rate: 50.1, highest_innings: 219, hundred: 9, fifty: 33, four_x: 616, six_x: 24 },
+        bowling: { overs: 0, runs: 0, wickets: 0, average: 0, econ: 0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
+      {
+        type: "ODI",
+        season_id: 1806,
+        team_id: 18,
+        matches: 250,
+        batting: { runs_scored: 7512, innings: 226, not_out: 36, average: 39.5, strike_rate: 79.0, highest_innings: 144, hundred: 9, fifty: 46, four_x: 708, six_x: 118 },
+        bowling: { overs: 0, runs: 0, wickets: 0, average: 0, econ: 0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
     ],
   },
   {
-    id: 105,
-    fullname: "Harry Charles Brook",
-    firstname: "Harry",
-    lastname: "Brook",
-    dateofbirth: "1999-02-22",
+    _canonical_id: "player:liton-das",
+    _source: "sportmonks",
+    _source_id: 1234,
+    id: 1234,
+    fullname: "Liton Kumar Das",
+    firstname: "Liton",
+    lastname: "Das",
+    dateofbirth: "1994-10-13",
+    gender: "Male",
+    battingstyle: "Right-hand bat",
+    bowlingstyle: null,
     position: { name: "Batsman" },
-    battingstyle: "RHB",
-    bowlingstyle: "Right-arm medium",
-    team: { id: 1, code: "ENG", name: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    image_path: null,
+    country_id: 18,
+    updated_at: "2026-08-01T00:00:00Z",
     career: [
-      { type: "Test/5day", season_id: 2026, team_id: 1, matches: 31, innings: 53, runs_scored: 2662, highest_inning_score: 317, average: 56.6, strike_rate: 87.9, fifties: 10, hundreds: 9, wickets: 1, bowling_average: 61.0, econ_rate: 4.4, catches: 26 },
-      { type: "T20I", season_id: 2026, team_id: 1, matches: 45, innings: 41, runs_scored: 918, highest_inning_score: 81, average: 27.8, strike_rate: 137.9, fifties: 4, hundreds: 0, wickets: 0, bowling_average: 0, econ_rate: 0, catches: 19 },
+      {
+        type: "ODI",
+        season_id: 1806,
+        team_id: 18,
+        matches: 73,
+        batting: { runs_scored: 1891, innings: 65, not_out: 5, average: 31.5, strike_rate: 83.6, highest_innings: 121, hundred: 3, fifty: 9, four_x: 186, six_x: 41 },
+        bowling: { overs: 0, runs: 0, wickets: 0, average: 0, econ: 0, strike_rate: 0, best_wickets: 0, best_runs: 0, fourwickets: 0, fivewickets: 0, ten_wickets: 0, fow_balls: 0 },
+      },
     ],
   },
-  {
-    id: 106,
-    fullname: "Shubman Gill",
-    firstname: "Shubman",
-    lastname: "Gill",
-    dateofbirth: "1999-09-08",
-    position: { name: "Batsman" },
-    battingstyle: "RHB",
-    team: { id: 2, code: "IND", name: "India", flag: "🇮🇳" },
-    career: [],
-  },
 ];
 
-export const squads: Squad[] = [
-  { season_id: 2026, team_id: 1, player_ids: [101, 102, 104, 105] },
-  { season_id: 2026, team_id: 2, player_ids: [103, 106] },
-  { season_id: 2026, team_id: 3, player_ids: [] },
-  { season_id: 2026, team_id: 4, player_ids: [] },
-];
-
+// ─── BAN-first fixtures with full schema ──────────────────────────────────────
 export const fixtures: Fixture[] = [
   {
+    _canonical_id: "fixture:2026-07-21-ban-v-ind-1",
+    _source: "sportmonks",
+    _source_id: 9001,
     id: 9001,
-    status: "LIVE",
-    format: "TEST",
-    starting_at: "2026-08-09T10:00:00Z",
-    league: "Pataudi Trophy",
-    stage: "5th Test",
-    localteam: { code: "ENG", name: "England", score: "387 & 214/6" },
-    visitorteam: { code: "IND", name: "India", score: "412" },
-    note: "England lead by 189 runs",
-    venue: { name: "Kennington Oval", city: "London" },
-    weather_report: { temp: 21, icon: "cloud" },
-  },
-  {
-    id: 9002,
+    starting_at: "2026-07-21T10:00:00Z",
     status: "COMPLETED",
-    format: "T20I",
-    starting_at: "2026-08-05T18:30:00Z",
-    league: "T20I Series",
-    stage: "3rd T20I",
-    localteam: { code: "AUS", name: "Australia", score: "186/5" },
-    visitorteam: { code: "SA", name: "South Africa", score: "182/8" },
-    note: "Australia won by 4 runs",
-    venue: { name: "Adelaide Oval", city: "Adelaide" },
-    weather_report: { temp: 17, icon: "sun" },
+    type: "ODI",
+    note: "Bangladesh won by 34 runs",
+    winner_team_id: 18,
+    elected: "bat",
+    toss_won_team_id: 18,
+    total_overs_played: 50,
+    venue_id: 131,
+    firstumpire_id: 34,
+    secondumpire_id: 33,
+    tvumpire_id: 37,
+    referee_id: 31,
+    man_of_match_id: 256,
+    man_of_series_id: null,
+    runs: [
+      { team_id: 18, score: 287, wickets: 6, overs: "50.0" },
+      { team_id: 2, score: 253, wickets: 10, overs: "47.2" },
+    ],
+    scoreboards: [
+      { id: 1, fixture_id: 9001, scoreboard: "S1", team_id: 18, score: 287, wickets: 6, overs: "50.0", extras: { wide: 8, bye: 2, leg_bye: 4, noball: 1, total: 15 } },
+      { id: 2, fixture_id: 9001, scoreboard: "S2", team_id: 2, score: 253, wickets: 10, overs: "47.2", extras: { wide: 5, bye: 0, leg_bye: 3, noball: 2, total: 10 } },
+    ],
+    batting: [
+      { player_id: 256, score: 80, ball: 90, four_x: 8, six_x: 2, rate: 88.8, scoreboard: "S1", bowling_player_id: 601, catch_stump_player_id: null, runout_by_id: null, fow_score: 152, fow_balls: 27.3, sort: 1, team_id: 18 },
+      { player_id: 1234, score: 67, ball: 72, four_x: 6, six_x: 3, rate: 93.0, scoreboard: "S1", bowling_player_id: 602, catch_stump_player_id: null, runout_by_id: null, fow_score: 199, fow_balls: 38.1, sort: 2, team_id: 18 },
+      { player_id: 258, score: 52, ball: 44, four_x: 4, six_x: 3, rate: 118.1, scoreboard: "S1", bowling_player_id: null, catch_stump_player_id: null, runout_by_id: null, fow_score: null, fow_balls: null, sort: 3, team_id: 18 },
+    ],
+    bowling: [
+      { player_id: 601, overs: 10, medians: 0, runs: 52, wickets: 2, rate: 5.2, wide: 3, noball: 0 },
+      { player_id: 602, overs: 10, medians: 1, runs: 61, wickets: 2, rate: 6.1, wide: 2, noball: 1 },
+      { player_id: 603, overs: 10, medians: 2, runs: 44, wickets: 1, rate: 4.4, wide: 0, noball: 0 },
+    ],
+    balls: [],
+    lineup: [
+      { player_id: 256, team_id: 18 },
+      { player_id: 1234, team_id: 18 },
+      { player_id: 258, team_id: 18 },
+      { player_id: 259, team_id: 18 },
+    ],
+    venue: { id: 131, name: "Shere Bangla National Stadium", city: "Dhaka" },
+    localteam: { id: 18, code: "BAN", name: "Bangladesh", image_path: null, score: "287/6 (50 Ov)" },
+    visitorteam: { id: 2, code: "IND", name: "India", image_path: null, score: "253 (47.2 Ov)" },
+    manofmatch: { id: 256, fullname: "Tamim Iqbal Khan", _canonical_id: "player:tamim-iqbal", _source: "sportmonks", _source_id: 256 },
+    tosswon: { id: 18, code: "BAN", name: "Bangladesh", image_path: null },
+    firstumpire: { id: 34, fullname: "Gazi Sohel", _canonical_id: "official:gazi-sohel", _source: "sportmonks", _source_id: 34 },
+    secondumpire: { id: 33, fullname: "Nitin Menon", _canonical_id: "official:nitin-menon", _source: "sportmonks", _source_id: 33 },
+    tvumpire: { id: 37, fullname: "Sharfuddoula", _canonical_id: "official:sharfuddoula", _source: "sportmonks", _source_id: 37 },
+    weather_report: { temp: 31, icon: "sun" },
+    draw_noresult: null,
   },
   {
+    _canonical_id: "fixture:2026-08-01-ban-v-pak-1",
+    _source: "sportmonks",
+    _source_id: 9002,
+    id: 9002,
+    starting_at: "2026-08-01T10:00:00Z",
+    status: "COMPLETED",
+    type: "Test/5day",
+    note: "Pakistan won by an innings and 47 runs",
+    winner_team_id: 8,
+    elected: "bat",
+    toss_won_team_id: 8,
+    total_overs_played: null,
+    venue_id: 132,
+    firstumpire_id: 31,
+    secondumpire_id: 32,
+    tvumpire_id: 33,
+    referee_id: 34,
+    man_of_match_id: null,
+    man_of_series_id: null,
+    runs: [
+      { team_id: 8, score: 448, wickets: 7, overs: "d" },
+      { team_id: 18, score: 191, wickets: 10, overs: "d" },
+      { team_id: 18, score: 210, wickets: 10, overs: "d" },
+    ],
+    scoreboards: [],
+    batting: [],
+    bowling: [],
+    balls: [],
+    lineup: [],
+    venue: { id: 132, name: "Zahur Ahmed Chowdhury Stadium", city: "Chittagong" },
+    localteam: { id: 18, code: "BAN", name: "Bangladesh", image_path: null, score: "191 & 210" },
+    visitorteam: { id: 8, code: "PAK", name: "Pakistan", image_path: null, score: "448/7d" },
+    manofmatch: null,
+    tosswon: { id: 8, code: "PAK", name: "Pakistan", image_path: null },
+    firstumpire: null,
+    secondumpire: null,
+    tvumpire: null,
+    weather_report: { temp: 29, icon: "cloud" },
+    draw_noresult: null,
+  },
+  {
+    _canonical_id: "fixture:2026-08-15-ban-v-sl-1",
+    _source: "sportmonks",
+    _source_id: 9003,
     id: 9003,
+    starting_at: "2026-08-15T10:00:00Z",
     status: "UPCOMING",
-    format: "ODI",
-    starting_at: "2026-08-14T09:00:00Z",
-    league: "Royal London Series",
-    stage: "1st ODI",
-    localteam: { code: "ENG", name: "England" },
-    visitorteam: { code: "SA", name: "South Africa" },
-    venue: { name: "Trent Bridge", city: "Nottingham" },
-    weather_report: { temp: 19, icon: "rain" },
-  },
-  {
-    id: 9004,
-    status: "UPCOMING",
-    format: "T20I",
-    starting_at: "2026-08-18T14:00:00Z",
-    league: "Asia Cup",
-    stage: "Group A",
-    localteam: { code: "IND", name: "India" },
-    visitorteam: { code: "AUS", name: "Australia" },
-    venue: { name: "R. Premadasa Stadium", city: "Colombo" },
-    weather_report: { temp: 30, icon: "sun" },
+    type: "T20I",
+    note: null,
+    winner_team_id: null,
+    elected: null,
+    toss_won_team_id: null,
+    total_overs_played: null,
+    venue_id: 131,
+    firstumpire_id: null,
+    secondumpire_id: null,
+    tvumpire_id: null,
+    referee_id: null,
+    man_of_match_id: null,
+    man_of_series_id: null,
+    runs: [],
+    scoreboards: [],
+    batting: [],
+    bowling: [],
+    balls: [],
+    lineup: [],
+    venue: { id: 131, name: "Shere Bangla National Stadium", city: "Dhaka" },
+    localteam: { id: 18, code: "BAN", name: "Bangladesh", image_path: null },
+    visitorteam: { id: 6, code: "SL", name: "Sri Lanka", image_path: null },
+    manofmatch: null,
+    tosswon: null,
+    firstumpire: null,
+    secondumpire: null,
+    tvumpire: null,
+    weather_report: { temp: 30, icon: "rain" },
+    draw_noresult: null,
   },
 ];
 
-export const rankings: Record<"test" | "odi" | "t20i", RankingRow[]> = {
-  test: [
-    { position: 1, team_code: "AUS", team_name: "Australia", matches: 24, points: 3121, rating: 130 },
-    { position: 2, team_code: "IND", team_name: "India", matches: 27, points: 3283, rating: 122 },
-    { position: 3, team_code: "ENG", team_name: "England", matches: 33, points: 3646, rating: 111 },
-    { position: 4, team_code: "SA", team_name: "South Africa", matches: 19, points: 1966, rating: 103 },
-  ],
-  odi: [
-    { position: 1, team_code: "IND", team_name: "India", matches: 41, points: 4903, rating: 120 },
-    { position: 2, team_code: "AUS", team_name: "Australia", matches: 34, points: 3893, rating: 115 },
-    { position: 3, team_code: "SA", team_name: "South Africa", matches: 30, points: 3241, rating: 108 },
-    { position: 4, team_code: "ENG", team_name: "England", matches: 36, points: 3608, rating: 100 },
-  ],
-  t20i: [
-    { position: 1, team_code: "IND", team_name: "India", matches: 58, points: 15420, rating: 266 },
-    { position: 2, team_code: "AUS", team_name: "Australia", matches: 47, points: 12128, rating: 258 },
-    { position: 3, team_code: "ENG", team_name: "England", matches: 44, points: 11132, rating: 253 },
-    { position: 4, team_code: "SA", team_name: "South Africa", matches: 39, points: 9633, rating: 247 },
-  ],
+// ─── Rankings — real GCS envelope shape ──────────────────────────────────────
+export const rankings: Record<"test" | "odi" | "t20i", { data: Array<{ team: RankingTeamRow[] }> }> = {
+  test: {
+    data: [
+      {
+        team: [
+          { position: 1, id: 3, code: "AUS", matches: 24, points: 3121, rating: 130 },
+          { position: 2, id: 2, code: "IND", matches: 27, points: 3283, rating: 122 },
+          { position: 3, id: 1, code: "ENG", matches: 33, points: 3646, rating: 111 },
+          { position: 4, id: 4, code: "SA", matches: 19, points: 1966, rating: 103 },
+          { position: 5, id: 18, code: "BAN", matches: 16, points: 1402, rating: 88 },
+          { position: 6, id: 8, code: "PAK", matches: 20, points: 1680, rating: 84 },
+        ],
+      },
+    ],
+  },
+  odi: {
+    data: [
+      {
+        team: [
+          { position: 1, id: 2, code: "IND", matches: 41, points: 4903, rating: 120 },
+          { position: 2, id: 3, code: "AUS", matches: 34, points: 3893, rating: 115 },
+          { position: 3, id: 4, code: "SA", matches: 30, points: 3241, rating: 108 },
+          { position: 4, id: 1, code: "ENG", matches: 36, points: 3608, rating: 100 },
+          { position: 5, id: 18, code: "BAN", matches: 28, points: 2412, rating: 86 },
+          { position: 6, id: 8, code: "PAK", matches: 25, points: 2050, rating: 82 },
+        ],
+      },
+    ],
+  },
+  t20i: {
+    data: [
+      {
+        team: [
+          { position: 1, id: 2, code: "IND", matches: 58, points: 15420, rating: 266 },
+          { position: 2, id: 3, code: "AUS", matches: 47, points: 12128, rating: 258 },
+          { position: 3, id: 1, code: "ENG", matches: 44, points: 11132, rating: 253 },
+          { position: 4, id: 4, code: "SA", matches: 39, points: 9633, rating: 247 },
+          { position: 5, id: 18, code: "BAN", matches: 42, points: 8922, rating: 212 },
+          { position: 6, id: 8, code: "PAK", matches: 38, points: 8204, rating: 216 },
+        ],
+      },
+    ],
+  },
 };
+
+// ─── ETL helpers ──────────────────────────────────────────────────────────────
+// W1: recompute batting average when source reports 0 but runs_scored > 0
+export function resolvedBattingAverage(b: {
+  average: number;
+  runs_scored: number;
+  innings: number;
+  not_out: number;
+}) {
+  if (b.average > 0) return b.average;
+  const denom = b.innings - b.not_out;
+  return b.runs_scored > 0 && denom > 0 ? +(b.runs_scored / denom).toFixed(2) : null;
+}
+
+// W2: empty career[] = no recorded career — never render as zeroes
+export const hasCareer = (p: Player) => p.career.length > 0;
+
+// W5: fow_balls must be rounded to 1dp before display
+export const fowBalls = (raw: number | null) => (raw !== null ? +raw.toFixed(1) : null);
+
+// W12: no player rankings in source — team rankings only
+export const PLAYER_RANKINGS_AVAILABLE = false;
+
+export const playerById = (id: number) => players.find((p) => p.id === id);
+export const teamByCode = (code: string) => teams.find((t) => t.code === code);
+export const teamById = (id: number) => teams.find((t) => t.id === id);
+export const fixtureById = (id: number) => fixtures.find((f) => f.id === id);
+
+export function formatStart(iso: string) {
+  return new Date(iso).toLocaleString(undefined, {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+export const ageFrom = (dob: string) =>
+  Math.floor((Date.now() - new Date(dob).getTime()) / 31557600000);
+
+// ─── Presentation helpers (derived from the contract above, not source data) ──
+
+// W7: nationality resolves through the team, never country_id
+export const teamForPlayer = (p: Player) =>
+  teams.find((t) => t.id === (p.career[0]?.team_id ?? p.country_id));
+
+export const battingHand = (style: string | null): "RHB" | "LHB" =>
+  style?.toLowerCase().includes("left") ? "LHB" : "RHB";
+
+export const groupName = (position: string) =>
+  position === "Bowler" ? "Bowlers" : position === "Allrounder" ? "All-rounders" : "Batters";
+
+export const teamBranding: Record<
+  string,
+  { primary: string; secondary: string; founded: number; home_venue: string }
+> = {
+  BAN: { primary: "#006a4e", secondary: "#f42a41", founded: 1972, home_venue: "Shere Bangla National Stadium, Dhaka" },
+  IND: { primary: "#0d3b8f", secondary: "#ff9933", founded: 1932, home_venue: "Narendra Modi Stadium, Ahmedabad" },
+  PAK: { primary: "#01411c", secondary: "#c8ff00", founded: 1952, home_venue: "Gaddafi Stadium, Lahore" },
+  ENG: { primary: "#1d3ba8", secondary: "#cf142b", founded: 1877, home_venue: "Lord's, London" },
+  AUS: { primary: "#115740", secondary: "#f5c518", founded: 1877, home_venue: "MCG, Melbourne" },
+  NZ: { primary: "#12100f", secondary: "#b6b6b6", founded: 1930, home_venue: "Eden Park, Auckland" },
+  SA: { primary: "#007749", secondary: "#ffb612", founded: 1889, home_venue: "Newlands, Cape Town" },
+  SL: { primary: "#00534c", secondary: "#f4c430", founded: 1982, home_venue: "R. Premadasa Stadium, Colombo" },
+  WI: { primary: "#7b0041", secondary: "#f8c300", founded: 1928, home_venue: "Kensington Oval, Bridgetown" },
+  ZIM: { primary: "#c8102e", secondary: "#00a94f", founded: 1992, home_venue: "Harare Sports Club" },
+  AFG: { primary: "#0d47a1", secondary: "#d32f2f", founded: 2017, home_venue: "Kabul International Ground" },
+  IRE: { primary: "#0b7a3b", secondary: "#0f2d52", founded: 2017, home_venue: "Malahide, Dublin" },
+};
+
+export const brandingFor = (code: string) =>
+  teamBranding[code] ?? { primary: "#2a2a2a", secondary: "#555555", founded: 0, home_venue: "—" };
+
+// Season squads (season_id 1806 mirrors the career rows above)
+export const squads: { season_id: number; team_id: number; player_ids: number[] }[] = [
+  { season_id: 1806, team_id: 18, player_ids: [256, 258, 259, 1234] },
+  { season_id: 1806, team_id: 2, player_ids: [] }, // W10: squad not published
+];
+
+export const squadFor = (season_id: number, team_id: number) =>
+  squads.find((s) => s.season_id === season_id && s.team_id === team_id);
 
 export const seriesMeta: SeriesMeta = {
   league: "ICC World Test Championship",
@@ -236,42 +472,6 @@ export const standings: StandingRow[] = [
   { team_id: 3, team_code: "AUS", team_name: "Australia", position: 1, matches: 12, won: 8, lost: 3, drawn: 1, tied: 0, no_result: 0, points: 98, net_run_rate: 1.24 },
   { team_id: 2, team_code: "IND", team_name: "India", position: 2, matches: 13, won: 8, lost: 4, drawn: 1, tied: 0, no_result: 0, points: 94, net_run_rate: 0.87 },
   { team_id: 1, team_code: "ENG", team_name: "England", position: 3, matches: 14, won: 7, lost: 6, drawn: 1, tied: 0, no_result: 0, points: 81, net_run_rate: 0.12 },
-  { team_id: 4, team_code: "SA", team_name: "South Africa", position: 4, matches: 10, won: 5, lost: 4, drawn: 0, tied: 1, no_result: 0, points: 66, net_run_rate: -0.31 },
+  { team_id: 18, team_code: "BAN", team_name: "Bangladesh", position: 4, matches: 11, won: 5, lost: 5, drawn: 1, tied: 0, no_result: 0, points: 68, net_run_rate: -0.14 },
+  { team_id: 4, team_code: "SA", team_name: "South Africa", position: 5, matches: 10, won: 5, lost: 4, drawn: 0, tied: 1, no_result: 0, points: 66, net_run_rate: -0.31 },
 ];
-
-/* ---------- ETL rules ---------- */
-
-// W1: recompute average when the feed reports 0 but runs exist.
-export function resolvedAverage(row: { average: number; runs_scored: number; innings: number }) {
-  if (row.average > 0) return row.average;
-  if (row.runs_scored > 0 && row.innings > 0) return row.runs_scored / row.innings;
-  return null;
-}
-
-// W2: an empty career[] must never be rendered as zeros.
-export const hasCareer = (p: Player) => p.career.length > 0;
-
-export const playerById = (id: number) => players.find((p) => p.id === id);
-export const teamById = (id: number) => teams.find((t) => t.id === id);
-export const squadFor = (season_id: number, team_id: number) =>
-  squads.find((s) => s.season_id === season_id && s.team_id === team_id);
-
-export const groupName = (position: string) =>
-  position === "Bowler" ? "Bowlers" : position === "Allrounder" ? "All-rounders" : "Batters";
-
-export function formatStart(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleString(undefined, {
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-export const ageFrom = (dob: string) => {
-  const d = new Date(dob);
-  const diff = Date.now() - d.getTime();
-  return Math.floor(diff / 31557600000);
-};

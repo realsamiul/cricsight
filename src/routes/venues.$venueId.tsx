@@ -7,7 +7,7 @@ import {
   fixtureOfficials,
   officialById,
   officialRoleLabels,
-  venues,
+  mockVenues as venues,
   type OfficialRole,
 } from "@/lib/gcs-data";
 import { fixtures } from "@/lib/cricket-data";
@@ -76,7 +76,7 @@ function VenueDetail() {
   if (!venue) return null;
 
   const country = countries[venue.country_id];
-  const here = fixtures.filter((f) => f.venue.name === venue.name);
+  const here = fixtures.filter((f) => f.venue?.name === venue.name);
 
   const meta: [string, string][] = [
     ["Country", `${country?.flag ?? "🏳️"} ${country?.name ?? "Unknown"}`],
@@ -153,7 +153,7 @@ function VenueDetail() {
               <article key={f.id} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex items-center gap-2">
                   <span className="caps rounded-md bg-navy px-2 py-1 text-[0.6rem] font-bold text-navy-foreground">
-                    {f.format}
+                    {f.type}
                   </span>
                   <span className="caps text-xs font-semibold text-card-foreground">
                     {f.localteam.code} v {f.visitorteam.code}

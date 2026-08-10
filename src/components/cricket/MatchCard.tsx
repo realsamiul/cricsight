@@ -6,16 +6,16 @@ import { flagFor, formatStart } from "@/lib/cricket-data";
 const weatherIcon = { sun: Sun, cloud: Cloud, rain: CloudRain } as const;
 
 export function MatchCard({ fixture }: { fixture: Fixture }) {
-  const WIcon = fixture.weather_report ? weatherIcon[fixture.weather_report.icon] : null;
+  const WIcon = fixture.weather_report ? weatherIcon[fixture.weather_report.icon as keyof typeof weatherIcon] : null;
 
   return (
     <article className="rounded-2xl border border-border bg-card p-4 shadow-sm transition-transform duration-200 hover:-translate-y-0.5">
       <div className="flex items-center gap-2">
         <StatusPill status={fixture.status} />
         <span className="caps rounded-md bg-navy px-2 py-1 text-[0.6rem] font-semibold text-navy-foreground">
-          {fixture.format}
+          {fixture.type}
         </span>
-        <span className="caps text-[0.6rem] text-muted-foreground">{fixture.stage}</span>
+        <span className="caps text-[0.6rem] text-muted-foreground">{fixture.venue?.city ?? ""}</span>
         {WIcon && fixture.weather_report && (
           <span className="ml-auto flex items-center gap-1 rounded-full bg-secondary px-2 py-1 text-[0.65rem] text-secondary-foreground">
             <WIcon className="h-3.5 w-3.5" />
@@ -46,7 +46,7 @@ export function MatchCard({ fixture }: { fixture: Fixture }) {
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-3 text-[0.7rem] text-muted-foreground">
         <span className="flex items-center gap-1">
           <MapPin className="h-3.5 w-3.5" />
-          {fixture.venue.name}, {fixture.venue.city}
+          {fixture.venue?.name ?? "Venue TBC"}{fixture.venue ? `, ${fixture.venue.city}` : ""}
         </span>
         <span className="tabular-nums">{formatStart(fixture.starting_at)}</span>
         <Link
