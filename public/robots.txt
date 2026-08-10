@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://architect-ai-ui.lovable.app/sitemap.xml
+

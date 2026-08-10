@@ -17,6 +17,7 @@ import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as ReelsRouteImport } from './routes/reels'
 import { Route as ScorecardRouteImport } from './routes/scorecard'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StandingsRouteImport } from './routes/standings'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as MatchesIndexRouteImport } from './routes/matches.index'
@@ -64,6 +65,11 @@ const ScorecardRoute = ScorecardRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StandingsRoute = StandingsRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/reels': typeof ReelsRoute
   '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/reels': typeof ReelsRoute
   '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/reels': typeof ReelsRoute
   '/scorecard': typeof ScorecardRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/reels'
     | '/scorecard'
     | '/search'
+    | '/sitemap.xml'
     | '/standings'
     | '/teams'
     | '/matches/$fixtureId'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/reels'
     | '/scorecard'
     | '/search'
+    | '/sitemap.xml'
     | '/standings'
     | '/teams'
     | '/matches/$fixtureId'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/reels'
     | '/scorecard'
     | '/search'
+    | '/sitemap.xml'
     | '/standings'
     | '/teams'
     | '/matches/$fixtureId'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   ReelsRoute: typeof ReelsRoute
   ScorecardRoute: typeof ScorecardRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StandingsRoute: typeof StandingsRoute
   TeamsRoute: typeof TeamsRoute
   MatchesFixtureIdRoute: typeof MatchesFixtureIdRoute
@@ -294,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/standings': {
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReelsRoute: ReelsRoute,
   ScorecardRoute: ScorecardRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StandingsRoute: StandingsRoute,
   TeamsRoute: TeamsRoute,
   MatchesFixtureIdRoute: MatchesFixtureIdRoute,
