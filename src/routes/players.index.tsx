@@ -17,7 +17,25 @@ export const Route = createFileRoute("/players/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://architect-ai-ui.lovable.app/players" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Cricket players",
+          itemListElement: players.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: p.fullname,
+            url: `https://architect-ai-ui.lovable.app/players/${p.id}`,
+          })),
+        }),
+      },
+    ],
   }),
+
   component: PlayersIndex,
 });
 

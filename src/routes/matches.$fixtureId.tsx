@@ -37,8 +37,44 @@ export const Route = createFileRoute("/matches/$fixtureId")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(f ? [] : [{ name: "robots", content: "noindex" }]),
       ],
+      links: f
+        ? [
+            {
+              rel: "canonical",
+              href: `https://architect-ai-ui.lovable.app/matches/${params.fixtureId}`,
+            },
+          ]
+        : [],
+      scripts: f
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "SportsEvent",
+                name: `${f.localteam.name} v ${f.visitorteam.name}`,
+                sport: "Cricket",
+                startDate: f.starting_at,
+                eventStatus:
+                  f.status === "COMPLETED"
+                    ? "https://schema.org/EventScheduled"
+                    : "https://schema.org/EventScheduled",
+                competitor: [f.localteam, f.visitorteam].map((t) => ({
+                  "@type": "SportsTeam",
+                  name: t.name,
+                })),
+                location: {
+                  "@type": "Place",
+                  name: f.venue.name,
+                  address: { "@type": "PostalAddress", addressLocality: f.venue.city },
+                },
+              }),
+            },
+          ]
+        : [],
     };
   },
+
   loader: ({ params }) => {
     if (!fixtureById(Number(params.fixtureId))) throw notFound();
     return null;
@@ -70,7 +106,12 @@ function MatchDetail() {
             <span className="caps text-[0.6rem] opacity-60">{fixture.league}</span>
           </div>
 
+          <h1 className="caps mt-4 text-2xl font-bold leading-tight sm:text-3xl">
+            {fixture.localteam.name} v {fixture.visitorteam.name}
+          </h1>
+
           <div className="mt-5 space-y-2">
+
             {[fixture.localteam, fixture.visitorteam].map((t) => (
               <div key={t.code} className="flex items-center gap-3">
                 <span aria-hidden className="text-xl">

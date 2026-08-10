@@ -37,8 +37,32 @@ export const Route = createFileRoute("/venues/$venueId")({
           : []),
         ...(v ? [] : [{ name: "robots", content: "noindex" }]),
       ],
+      links: v
+        ? [
+            {
+              rel: "canonical",
+              href: `https://architect-ai-ui.lovable.app/venues/${params.venueId}`,
+            },
+          ]
+        : [],
+      scripts: v
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "StadiumOrArena",
+                name: v.name,
+                ...(v.image_path ? { image: v.image_path } : {}),
+                ...(v.capacity ? { maximumAttendeeCapacity: v.capacity } : {}),
+                address: { "@type": "PostalAddress", addressLocality: v.city },
+              }),
+            },
+          ]
+        : [],
     };
   },
+
   loader: ({ params }) => {
     if (!venueById(Number(params.venueId))) throw notFound();
     return null;

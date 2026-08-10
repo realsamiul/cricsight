@@ -102,7 +102,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.cdnfonts.com/css/avenir" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://architect-ai-ui.lovable.app/#organization",
+              name: "Cricket Match Centre",
+              url: "https://architect-ai-ui.lovable.app",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://architect-ai-ui.lovable.app/#website",
+              name: "Cricket Match Centre",
+              url: "https://architect-ai-ui.lovable.app",
+              publisher: { "@id": "https://architect-ai-ui.lovable.app/#organization" },
+            },
+          ],
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

@@ -38,7 +38,7 @@ function ReelsPage() {
     <main className="textured grain-overlay relative h-[100dvh] overflow-hidden">
       <header className="absolute inset-x-0 top-0 z-20 flex flex-col gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-8 pt-5">
         <div className="flex items-center gap-3">
-          <h1 className="font-logo text-sm tracking-widest text-white">FEED</h1>
+          <h1 className="font-logo text-sm tracking-widest text-white">CRICKET REELS</h1>
           {!user && (
             <Link
               to="/auth" search={{ next: undefined }}
