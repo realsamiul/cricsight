@@ -1,7 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { collisionSuffix, idRegistry, type RegistryEntry } from "@/lib/gcs-data";
+import { collisionSuffix, mockRegistry } from "@/lib/gcs-data";
+import type { RegistryEntry } from "@/lib/cricket-types";
+
+const entityRoute = (r: RegistryEntry): { to: string; params?: Record<string, string> } => {
+  if (r.entity === "player") return { to: "/players/$playerId", params: { playerId: String(r.ids.sportmonks) } };
+  if (r.entity === "venue") return { to: "/venues/$venueId", params: { venueId: String(r.ids.sportmonks) } };
+  if (r.entity === "team") return { to: "/teams" };
+  return { to: "/officials" };
+};
+
+const subtitleOf = (r: RegistryEntry) => `${r.canonical_id} · sm ${r.ids.sportmonks}`;
 
 const entityLabel: Record<RegistryEntry["entity"], string> = {
   player: "Player",
@@ -22,12 +32,11 @@ export function SearchDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
-    if (!term) return idRegistry;
-    return idRegistry.filter(
+    if (!term) return mockRegistry;
+    return mockRegistry.filter(
       (r) =>
         r.name.toLowerCase().includes(term) ||
-        r.subtitle.toLowerCase().includes(term) ||
-        r.canonical_id.includes(term),
+        r.canonical_id.toLowerCase().includes(term),
     );
   }, [q]);
 
@@ -65,11 +74,12 @@ export function SearchDrawer({ open, onClose }: { open: boolean; onClose: () => 
         <ul className="flex-1 overflow-y-auto px-2 pb-6 pt-2">
           {results.map((r) => {
             const suffix = r.collided ? collisionSuffix(r.canonical_id) : "";
+            const target = entityRoute(r);
             return (
               <li key={r.canonical_id}>
                 <Link
-                  to={r.to}
-                  params={r.params as never}
+                  to={target.to as never}
+                  params={target.params as never}
                   onClick={onClose}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-secondary"
                 >
@@ -81,7 +91,7 @@ export function SearchDrawer({ open, onClose }: { open: boolean; onClose: () => 
                       {r.name}
                     </span>
                     <span className="block truncate text-[0.7rem] text-muted-foreground">
-                      {r.subtitle}
+                      {subtitleOf(r)}
                       {suffix && (
                         <span className="ml-1 rounded bg-strike px-1 py-0.5 text-[0.6rem] font-semibold text-navy">
                           duplicate id {suffix}
