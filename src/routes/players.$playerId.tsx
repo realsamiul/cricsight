@@ -27,8 +27,32 @@ export const Route = createFileRoute("/players/$playerId")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(p ? [] : [{ name: "robots", content: "noindex" }]),
       ],
+      links: p
+        ? [
+            {
+              rel: "canonical",
+              href: `https://architect-ai-ui.lovable.app/players/${params.playerId}`,
+            },
+          ]
+        : [],
+      scripts: p
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: p.fullname,
+                jobTitle: p.position.name,
+                ...(p.image_path ? { image: p.image_path } : {}),
+                affiliation: { "@type": "SportsTeam", name: p.team.name },
+              }),
+            },
+          ]
+        : [],
     };
   },
+
   loader: ({ params }) => {
     const player = playerById(Number(params.playerId));
     if (!player) throw notFound();
