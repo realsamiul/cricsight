@@ -17,7 +17,24 @@ export const Route = createFileRoute("/teams")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://architect-ai-ui.lovable.app/teams" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Cricket teams",
+          itemListElement: teams.map((t, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: { "@type": "SportsTeam", name: t.name },
+          })),
+        }),
+      },
+    ],
   }),
+
   component: TeamsPage,
 });
 
