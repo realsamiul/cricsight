@@ -1,16 +1,36 @@
-// Final GCS silos: fixtures/ (balls, partnerships), venues/, officials/,
-// continents/ seasons/ stages/, meta/ (id_registry, data_warnings, gaps).
+import type { Official, RegistryEntry, Venue } from "./cricket-types";
 
+// ─── GCS base ─────────────────────────────────────────────────────────────────
+export const GCS_BASE = "https://storage.googleapis.com/monarqlabs-gemini-workspace";
+
+// Contract rule #1: never derive image URLs from IDs — always use these helpers
+export const playerImageUrl = (sm_id: number) => `${GCS_BASE}/cricket/images/players/${sm_id}.png`;
+export const teamImageUrl = (sm_id: number) => `${GCS_BASE}/cricket/images/teams/${sm_id}.png`;
+// Venue images are JPEG bytes despite .jpg extension
+export const venueImageUrl = (sm_id: number) => `${GCS_BASE}/cricket/images/venues/${sm_id}.jpg`;
+
+// ─── Delivery (balls[] shape) ─────────────────────────────────────────────────
 export type Delivery = {
   id: number;
   fixture_id: number;
-  ball: number; // over.ball float e.g. 4.5
+  ball: number;
   bowler_id: number;
   batsman_id: number;
-  batsman_one_on_creeze_id: number; // W6
-  score: { runs: number; four: boolean; six: boolean; bye: number; leg_bye: number; noball: number; wide: number; out: boolean; name?: string };
+  batsman_one_on_creeze_id: number; // W6: source typo — kept
+  score: {
+    runs: number;
+    four: boolean;
+    six: boolean;
+    bye: number;
+    leg_bye: number;
+    noball: number;
+    wide: number;
+    out: boolean;
+    name?: string;
+  };
 };
 
+// ─── Partnership ──────────────────────────────────────────────────────────────
 export type Partnership = {
   id: number;
   fixture_id: number;
@@ -23,27 +43,119 @@ export type Partnership = {
   wicket: number;
 };
 
-export type Venue = {
-  id: number;
-  name: string;
-  city: string;
-  country_id: number;
-  capacity: number | null; // W13
-  floodlight: boolean;
-  image_path?: string;
-  pitch?: string;
-  ends?: string;
-  opened?: number;
+// ─── Mock deliveries and partnerships (BAN-context) ───────────────────────────
+export const mockDeliveries: Delivery[] = [
+  { id: 1,  fixture_id: 9001, ball: 4.1, bowler_id: 601, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 0, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 2,  fixture_id: 9001, ball: 4.2, bowler_id: 601, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 4, four: true,  six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 3,  fixture_id: 9001, ball: 4.3, bowler_id: 601, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 1, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 4,  fixture_id: 9001, ball: 4.4, bowler_id: 601, batsman_id: 1234, batsman_one_on_creeze_id: 1234, score: { runs: 0, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 5,  fixture_id: 9001, ball: 4.5, bowler_id: 601, batsman_id: 1234, batsman_one_on_creeze_id: 1234, score: { runs: 1, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 1, out: false } },
+  { id: 6,  fixture_id: 9001, ball: 4.6, bowler_id: 601, batsman_id: 1234, batsman_one_on_creeze_id: 1234, score: { runs: 6, four: false, six: true,  bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 7,  fixture_id: 9001, ball: 5.1, bowler_id: 602, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 0, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 8,  fixture_id: 9001, ball: 5.2, bowler_id: 602, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 2, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 9,  fixture_id: 9001, ball: 5.3, bowler_id: 602, batsman_id: 256,  batsman_one_on_creeze_id: 256,  score: { runs: 0, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: true, name: "c Mushfiqur b Mustafizur" } },
+  { id: 10, fixture_id: 9001, ball: 5.4, bowler_id: 602, batsman_id: 258,  batsman_one_on_creeze_id: 258,  score: { runs: 0, four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+  { id: 11, fixture_id: 9001, ball: 5.5, bowler_id: 602, batsman_id: 258,  batsman_one_on_creeze_id: 258,  score: { runs: 1, four: false, six: false, bye: 0, leg_bye: 0, noball: 1, wide: 0, out: false } },
+  { id: 12, fixture_id: 9001, ball: 5.6, bowler_id: 602, batsman_id: 258,  batsman_one_on_creeze_id: 258,  score: { runs: 4, four: true,  six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false } },
+];
+
+export const mockPartnerships: Partnership[] = [
+  { id: 1, fixture_id: 9001, batsman_one_id: 256,  batsman_two_id: 1234, batsman_one: { name: "Tamim Iqbal",     runs: 52, balls: 48 }, batsman_two: { name: "Liton Das",        runs: 38, balls: 32 }, total: 90, balls: 80, wicket: 1 },
+  { id: 2, fixture_id: 9001, batsman_one_id: 1234, batsman_two_id: 258,  batsman_one: { name: "Liton Das",       runs: 21, balls: 18 }, batsman_two: { name: "Shakib Al Hasan",  runs: 45, balls: 36 }, total: 66, balls: 54, wicket: 2 },
+  { id: 3, fixture_id: 9001, batsman_one_id: 258,  batsman_two_id: 259,  batsman_one: { name: "Shakib Al Hasan", runs: 27, balls: 22 }, batsman_two: { name: "Mushfiqur Rahim", runs: 12, balls: 14 }, total: 39, balls: 36, wicket: 3 },
+];
+
+// ─── Mock venues — BAN first ───────────────────────────────────────────────────
+export const mockVenues: Venue[] = [
+  { id: 131, name: "Shere Bangla National Stadium", city: "Dhaka", country_id: 18, capacity: 36000, floodlight: true, image_path: venueImageUrl(131), pitch: "Slow, low; spin dominates from the second innings", ends: "Pavilion End / City End", opened: 2006 },
+  { id: 132, name: "Zahur Ahmed Chowdhury Stadium", city: "Chittagong", country_id: 18, capacity: 20000, floodlight: true, image_path: venueImageUrl(132), pitch: "True bounce early, turn on days four and five", ends: "Chittagong End / Hill End", opened: 2004 },
+  { id: 133, name: "Sylhet International Cricket Stadium", city: "Sylhet", country_id: 18, capacity: 18500, floodlight: true, image_path: venueImageUrl(133), pitch: "Fresh grass cover, seam friendly", ends: "Pavilion End / Hill End", opened: 2013 },
+  { id: 201, name: "Kennington Oval", city: "London", country_id: 1, capacity: 27500, floodlight: true, image_path: venueImageUrl(201), pitch: "Hard, true bounce; spin from day four", ends: "Pavilion End / Vauxhall End", opened: 1845 },
+  { id: 202, name: "Adelaide Oval", city: "Adelaide", country_id: 3, capacity: 53500, floodlight: true, image_path: venueImageUrl(202), pitch: "Even carry, square boundaries reward drives", ends: "River End / Cathedral End", opened: 1871 },
+  { id: 203, name: "Trent Bridge", city: "Nottingham", country_id: 1, capacity: 17500, floodlight: false, image_path: null, pitch: "Seam friendly under cloud cover", ends: "Radcliffe Road End / Pavilion End", opened: 1841 }, // W13: image absent at source
+  { id: 204, name: "R. Premadasa Stadium", city: "Colombo", country_id: 6, capacity: null, floodlight: true, image_path: venueImageUrl(204), pitch: "Slow, low; heavy dew in the second innings", ends: "Khettarama End / Scoreboard End" }, // W13: capacity null = normal
+];
+
+// ─── Mock officials ────────────────────────────────────────────────────────────
+export const mockOfficials: Official[] = [
+  { id: 31, fullname: "Richard Illingworth", firstname: "Richard", lastname: "Illingworth", country_id: 1 },
+  { id: 32, fullname: "Kumar Dharmasena", firstname: "Kumar", lastname: "Dharmasena", country_id: 6 },
+  { id: 33, fullname: "Nitin Menon", firstname: "Nitin", lastname: "Menon", country_id: 2 },
+  { id: 34, fullname: "Gazi Sohel", firstname: "Gazi", lastname: "Sohel", country_id: 18 },
+  { id: 37, fullname: "Sharfuddoula", firstname: "Sharfuddoula", lastname: "Ibne Shahid", country_id: 18 }, // W8: TV umpire
+];
+
+export const officialById = (id: number | null | undefined) =>
+  id == null ? undefined : mockOfficials.find((o) => o.id === id);
+
+// ─── ID registry mock (representative BAN-first entries) ─────────────────────
+// Real registry: cricket/meta/id_registry.json (~25,900 entries)
+// Canonical ID format MUST use colon-slug: "player:tamim-iqbal" NOT "player-101"
+export const mockRegistry: RegistryEntry[] = [
+  { canonical_id: "player:tamim-iqbal", name: "Tamim Iqbal", ids: { sportmonks: 256 }, collided: false, entity: "player" },
+  { canonical_id: "player:shakib-al-hasan", name: "Shakib Al Hasan", ids: { sportmonks: 258 }, collided: false, entity: "player" },
+  { canonical_id: "player:mushfiqur-rahim", name: "Mushfiqur Rahim", ids: { sportmonks: 259 }, collided: false, entity: "player" },
+  { canonical_id: "player:mahmudullah", name: "Mahmudullah", ids: { sportmonks: 261 }, collided: false, entity: "player" },
+  { canonical_id: "player:liton-das", name: "Liton Das", ids: { sportmonks: 1234 }, collided: false, entity: "player" },
+  { canonical_id: "player:mustafizur-rahman", name: "Mustafizur Rahman", ids: { sportmonks: 4152 }, collided: false, entity: "player" },
+  { canonical_id: "player:hasan-ali-2", name: "Hasan Ali", ids: { sportmonks: 5001 }, collided: true, entity: "player" },
+  { canonical_id: "team:BAN", name: "Bangladesh", ids: { sportmonks: 18 }, collided: false, entity: "team" },
+  { canonical_id: "team:IND", name: "India", ids: { sportmonks: 2 }, collided: false, entity: "team" },
+  { canonical_id: "team:PAK", name: "Pakistan", ids: { sportmonks: 8 }, collided: false, entity: "team" },
+  { canonical_id: "team:ENG", name: "England", ids: { sportmonks: 1 }, collided: false, entity: "team" },
+  { canonical_id: "team:AUS", name: "Australia", ids: { sportmonks: 3 }, collided: false, entity: "team" },
+  { canonical_id: "team:NZ", name: "New Zealand", ids: { sportmonks: 5 }, collided: false, entity: "team" },
+  { canonical_id: "team:SA", name: "South Africa", ids: { sportmonks: 4 }, collided: false, entity: "team" },
+  { canonical_id: "team:SL", name: "Sri Lanka", ids: { sportmonks: 6 }, collided: false, entity: "team" },
+  { canonical_id: "team:WI", name: "West Indies", ids: { sportmonks: 7 }, collided: false, entity: "team" },
+  { canonical_id: "team:ZIM", name: "Zimbabwe", ids: { sportmonks: 9 }, collided: false, entity: "team" },
+  { canonical_id: "team:AFG", name: "Afghanistan", ids: { sportmonks: 10 }, collided: false, entity: "team" },
+  { canonical_id: "team:IRE", name: "Ireland", ids: { sportmonks: 11 }, collided: false, entity: "team" },
+  { canonical_id: "venue:shere-bangla-national-stadium", name: "Shere Bangla National Stadium", ids: { sportmonks: 131 }, collided: false, entity: "venue" },
+  { canonical_id: "venue:zahur-ahmed-chowdhury-stadium", name: "Zahur Ahmed Chowdhury Stadium", ids: { sportmonks: 132 }, collided: false, entity: "venue" },
+  { canonical_id: "venue:sylhet-international-cricket-stadium", name: "Sylhet International Cricket Stadium", ids: { sportmonks: 133 }, collided: false, entity: "venue" },
+  { canonical_id: "official:sharfuddoula", name: "Sharfuddoula", ids: { sportmonks: 37 }, collided: false, entity: "official" },
+];
+
+// "player:tamim-iqbal" → "tamim-iqbal"  (use for URL routing)
+export const canonicalSlug = (canonical_id: string) => canonical_id.split(":")[1] ?? canonical_id;
+
+// ("player", "tamim-iqbal") → "player:tamim-iqbal"
+export const toCanonical = (entity: string, slug: string) => `${entity}:${slug}`;
+
+export const registryByCanonical = (id: string) => mockRegistry.find((e) => e.canonical_id === id);
+export const smIdFor = (canonical_id: string): number | undefined =>
+  registryByCanonical(canonical_id)?.ids.sportmonks;
+
+// collided canonical ids carry a numeric suffix, e.g. "player:hasan-ali-2"
+export const collisionSuffix = (id: string) => id.match(/-(\d+)$/)?.[0] ?? "";
+
+// ─── data_warnings / gaps (keys = canonical slug format) ─────────────────────
+export const dataWarnings: Record<string, string[]> = {
+  "player:shakib-al-hasan": ["W2 · career[] empty for 2026 season"],
+  "player:mahmudullah": ["W3 · career absent at source — cricsheet backfill pending"],
+  "venue:zahur-ahmed-chowdhury-stadium": ["W13 · capacity null → display N/A"],
 };
 
-export type Official = {
-  id: number;
-  fullname: string;
-  firstname: string;
-  lastname: string;
-  country_id: number;
+export const dataGaps: Record<string, string[]> = {
+  "player:mahmudullah": ["No Test/ODI/T20I rows at source — cricsheet pending"],
 };
 
+export const healthFor = (key: string) => ({
+  warnings: dataWarnings[key] ?? [],
+  gaps: dataGaps[key] ?? [],
+});
+
+export const oversOf = (list: Delivery[]) => {
+  const map = new Map<number, Delivery[]>();
+  list.forEach((b) => {
+    const over = Math.floor(b.ball);
+    map.set(over, [...(map.get(over) ?? []), b]);
+  });
+  return [...map.entries()].sort((a, b) => b[0] - a[0]);
+};
+
+// ─── Presentation lookups (derived reference data, not raw GCS silos) ────────
 export const countries: Record<number, { name: string; flag: string; continent_id: number }> = {
   1: { name: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", continent_id: 3 },
   2: { name: "India", flag: "🇮🇳", continent_id: 2 },
@@ -51,6 +163,8 @@ export const countries: Record<number, { name: string; flag: string; continent_i
   4: { name: "South Africa", flag: "🇿🇦", continent_id: 1 },
   5: { name: "United States", flag: "🇺🇸", continent_id: 4 },
   6: { name: "Sri Lanka", flag: "🇱🇰", continent_id: 2 },
+  8: { name: "Pakistan", flag: "🇵🇰", continent_id: 2 },
+  18: { name: "Bangladesh", flag: "🇧🇩", continent_id: 2 },
 };
 
 export const continents = [
@@ -74,87 +188,6 @@ export const stages = [
   { id: 14, name: "Final" },
 ];
 
-export const venues: Venue[] = [
-  {
-    id: 201,
-    name: "Kennington Oval",
-    city: "London",
-    country_id: 1,
-    capacity: 27500,
-    floodlight: true,
-    image_path: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1600&q=70",
-    pitch: "Hard, true bounce; spin from day four",
-    ends: "Pavilion End / Vauxhall End",
-    opened: 1845,
-  },
-  {
-    id: 202,
-    name: "Adelaide Oval",
-    city: "Adelaide",
-    country_id: 3,
-    capacity: 53500,
-    floodlight: true,
-    image_path: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1600&q=70",
-    pitch: "Even carry, square boundaries reward drives",
-    ends: "River End / Cathedral End",
-    opened: 1871,
-  },
-  {
-    id: 203,
-    name: "Trent Bridge",
-    city: "Nottingham",
-    country_id: 1,
-    capacity: 17500,
-    floodlight: false,
-    pitch: "Seam friendly under cloud cover",
-    ends: "Radcliffe Road End / Pavilion End",
-    opened: 1841,
-  },
-  {
-    id: 204,
-    name: "R. Premadasa Stadium",
-    city: "Colombo",
-    country_id: 6,
-    capacity: null, // W13 → N/A
-    floodlight: true,
-    pitch: "Slow, low; heavy dew in the second innings",
-    ends: "Khettarama End / Scoreboard End",
-  },
-  {
-    id: 205,
-    name: "Grand Prairie Stadium",
-    city: "Dallas",
-    country_id: 5,
-    capacity: 7200,
-    floodlight: true,
-    pitch: "Drop-in surface, true bounce",
-    ends: "North End / South End",
-    opened: 2023,
-  },
-];
-
-export const officials: Official[] = [
-  { id: 31, fullname: "Richard Illingworth", firstname: "Richard", lastname: "Illingworth", country_id: 1 },
-  { id: 32, fullname: "Kumar Dharmasena", firstname: "Kumar", lastname: "Dharmasena", country_id: 6 },
-  { id: 33, fullname: "Nitin Menon", firstname: "Nitin", lastname: "Menon", country_id: 2 },
-  { id: 34, fullname: "Marais Erasmus", firstname: "Marais", lastname: "Erasmus", country_id: 4 },
-  { id: 35, fullname: "Rod Tucker", firstname: "Rod", lastname: "Tucker", country_id: 3 },
-  { id: 36, fullname: "Andy Pycroft", firstname: "Andy", lastname: "Pycroft", country_id: 4 },
-  // W8: TV umpire id 37 must resolve strictly from officials/, never players/.
-  { id: 37, fullname: "Ahsan Raza", firstname: "Ahsan", lastname: "Raza", country_id: 2 },
-  { id: 38, fullname: "Jeff Crowe", firstname: "Jeff", lastname: "Crowe", country_id: 3 },
-];
-
-export const fixtureOfficials: Record<
-  number,
-  { firstumpire_id: number; secondumpire_id: number; tvumpire_id: number; referee_id: number }
-> = {
-  9001: { firstumpire_id: 31, secondumpire_id: 33, tvumpire_id: 37, referee_id: 36 },
-  9002: { firstumpire_id: 35, secondumpire_id: 34, tvumpire_id: 32, referee_id: 38 },
-  9003: { firstumpire_id: 34, secondumpire_id: 31, tvumpire_id: 33, referee_id: 36 },
-  9004: { firstumpire_id: 32, secondumpire_id: 33, tvumpire_id: 37, referee_id: 38 },
-};
-
 export const officialRoleLabels = {
   firstumpire_id: "1st Umpire",
   secondumpire_id: "2nd Umpire",
@@ -164,7 +197,15 @@ export const officialRoleLabels = {
 
 export type OfficialRole = keyof typeof officialRoleLabels;
 
-export const officialById = (id: number) => officials.find((o) => o.id === id);
+// Fixture → official appointments, mirrored from the fixture records.
+export const fixtureOfficials: Record<
+  number,
+  Record<OfficialRole, number | null>
+> = {
+  9001: { firstumpire_id: 34, secondumpire_id: 33, tvumpire_id: 37, referee_id: 31 },
+  9002: { firstumpire_id: 31, secondumpire_id: 32, tvumpire_id: 33, referee_id: 34 },
+  9003: { firstumpire_id: null, secondumpire_id: null, tvumpire_id: null, referee_id: null },
+};
 
 export function rolesForOfficial(id: number) {
   const out: { role: OfficialRole; fixture_id: number }[] = [];
@@ -176,145 +217,13 @@ export function rolesForOfficial(id: number) {
   return out;
 }
 
-/* ---------- fixtures/ balls + partnerships ---------- */
-
+// Display names for ball-by-ball participants (batsman_id / bowler_id).
 export const ballPlayers: Record<number, string> = {
-  501: "Z Crawley",
-  502: "B Duckett",
-  503: "J Root",
-  504: "H Brook",
+  256: "Tamim Iqbal",
+  258: "Shakib Al Hasan",
+  259: "Mushfiqur Rahim",
+  1234: "Liton Das",
   601: "J Bumrah",
   602: "M Siraj",
   603: "R Jadeja",
 };
-
-const d = (
-  id: number,
-  ball: number,
-  bowler_id: number,
-  batsman_id: number,
-  on: number,
-  score: Partial<Delivery["score"]> & { runs: number },
-): Delivery => ({
-  id,
-  fixture_id: 9001,
-  ball,
-  bowler_id,
-  batsman_id,
-  batsman_one_on_creeze_id: on,
-  score: { four: false, six: false, bye: 0, leg_bye: 0, noball: 0, wide: 0, out: false, ...score },
-});
-
-export const deliveries: Delivery[] = [
-  d(1, 4.1, 601, 501, 501, { runs: 0 }),
-  d(2, 4.2, 601, 501, 501, { runs: 4, four: true }),
-  d(3, 4.3, 601, 501, 501, { runs: 1 }),
-  d(4, 4.4, 601, 502, 502, { runs: 0 }),
-  d(5, 4.5, 601, 502, 502, { runs: 1, wide: 1 }),
-  d(6, 4.6, 601, 502, 502, { runs: 6, six: true }),
-  d(7, 5.1, 602, 501, 501, { runs: 0 }),
-  d(8, 5.2, 602, 501, 501, { runs: 2 }),
-  d(9, 5.3, 602, 501, 501, { runs: 0, out: true, name: "c Pant b Siraj" }),
-  d(10, 5.4, 602, 503, 503, { runs: 0 }),
-  d(11, 5.5, 602, 503, 503, { runs: 1, noball: 1 }),
-  d(12, 5.6, 602, 503, 503, { runs: 4, four: true }),
-  d(13, 6.1, 603, 502, 502, { runs: 1, leg_bye: 1 }),
-  d(14, 6.2, 603, 503, 503, { runs: 0 }),
-  d(15, 6.3, 603, 503, 503, { runs: 3 }),
-  d(16, 6.4, 603, 502, 502, { runs: 0 }),
-  d(17, 6.5, 603, 502, 502, { runs: 6, six: true }),
-  d(18, 6.6, 603, 502, 502, { runs: 0, out: true, name: "lbw b Jadeja" }),
-];
-
-export const partnerships: Partnership[] = [
-  {
-    id: 1,
-    fixture_id: 9001,
-    batsman_one_id: 501,
-    batsman_two_id: 502,
-    batsman_one: { name: "Z Crawley", runs: 41, balls: 38 },
-    batsman_two: { name: "B Duckett", runs: 62, balls: 51 },
-    total: 103,
-    balls: 89,
-    wicket: 1,
-  },
-  {
-    id: 2,
-    fixture_id: 9001,
-    batsman_one_id: 502,
-    batsman_two_id: 503,
-    batsman_one: { name: "B Duckett", runs: 18, balls: 22 },
-    batsman_two: { name: "J Root", runs: 34, balls: 40 },
-    total: 52,
-    balls: 62,
-    wicket: 2,
-  },
-  {
-    id: 3,
-    fixture_id: 9001,
-    batsman_one_id: 503,
-    batsman_two_id: 504,
-    batsman_one: { name: "J Root", runs: 27, balls: 31 },
-    batsman_two: { name: "H Brook", runs: 9, balls: 14 },
-    total: 36,
-    balls: 45,
-    wicket: 3,
-  },
-];
-
-export const oversOf = (list: Delivery[]) => {
-  const map = new Map<number, Delivery[]>();
-  list.forEach((b) => {
-    const over = Math.floor(b.ball);
-    map.set(over, [...(map.get(over) ?? []), b]);
-  });
-  return [...map.entries()].sort((a, b) => b[0] - a[0]);
-};
-
-/* ---------- meta/ id_registry.json ---------- */
-
-export type RegistryEntry = {
-  canonical_id: string;
-  entity: "player" | "team" | "venue" | "official";
-  name: string;
-  subtitle: string;
-  collided: boolean;
-  to: string;
-  params?: Record<string, string>;
-};
-
-export const idRegistry: RegistryEntry[] = [
-  { canonical_id: "player-101", entity: "player", name: "Joe Root", subtitle: "England · Batsman", collided: false, to: "/players/$playerId", params: { playerId: "101" } },
-  { canonical_id: "player-102", entity: "player", name: "Ben Stokes", subtitle: "England · Allrounder", collided: false, to: "/players/$playerId", params: { playerId: "102" } },
-  { canonical_id: "player-103", entity: "player", name: "Jasprit Bumrah", subtitle: "India · Bowler", collided: false, to: "/players/$playerId", params: { playerId: "103" } },
-  { canonical_id: "player-104", entity: "player", name: "Jos Buttler", subtitle: "England · Wicketkeeper", collided: false, to: "/players/$playerId", params: { playerId: "104" } },
-  { canonical_id: "player-105", entity: "player", name: "Harry Brook", subtitle: "England · Batsman", collided: false, to: "/players/$playerId", params: { playerId: "105" } },
-  { canonical_id: "player-106-2", entity: "player", name: "Shubman Gill", subtitle: "India · Batsman", collided: true, to: "/players/$playerId", params: { playerId: "106" } },
-  { canonical_id: "team-1", entity: "team", name: "England", subtitle: "National team", collided: false, to: "/teams" },
-  { canonical_id: "team-2", entity: "team", name: "India", subtitle: "National team", collided: false, to: "/teams" },
-  { canonical_id: "team-3", entity: "team", name: "Australia", subtitle: "National team", collided: false, to: "/teams" },
-  { canonical_id: "venue-201", entity: "venue", name: "Kennington Oval", subtitle: "London, England", collided: false, to: "/venues/$venueId", params: { venueId: "201" } },
-  { canonical_id: "venue-202", entity: "venue", name: "Adelaide Oval", subtitle: "Adelaide, Australia", collided: false, to: "/venues/$venueId", params: { venueId: "202" } },
-  { canonical_id: "venue-204-3", entity: "venue", name: "R. Premadasa Stadium", subtitle: "Colombo, Sri Lanka", collided: true, to: "/venues/$venueId", params: { venueId: "204" } },
-  { canonical_id: "official-37", entity: "official", name: "Ahsan Raza", subtitle: "TV Umpire", collided: false, to: "/officials" },
-];
-
-export const collisionSuffix = (id: string) => id.match(/-(\d+)$/)?.[0] ?? "";
-
-/* ---------- meta/ data_warnings.json + gaps.json ---------- */
-
-export const dataWarnings: Record<string, string[]> = {
-  "player-106": ["W2 · career[] empty in feed", "W1 · average recomputed from runs/innings"],
-  "venue-204": ["W13 · capacity null → N/A"],
-  "venue-203": ["W9 · image_path missing → placeholder"],
-};
-
-export const dataGaps: Record<string, string[]> = {
-  "player-106": ["No Test/ODI/T20I rows for season 2026"],
-  "fixture-9003": ["Officials pending confirmation"],
-};
-
-export const healthFor = (key: string) => ({
-  warnings: dataWarnings[key] ?? [],
-  gaps: dataGaps[key] ?? [],
-});
