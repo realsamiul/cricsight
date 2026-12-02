@@ -1,13 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import { BallTimeline } from "@/components/cricket/BallTimeline";
 import { PartnershipsTab } from "@/components/cricket/PartnershipsTab";
 import { StatusPill } from "@/components/cricket/MatchCard";
+import type { Delivery } from "@/lib/gcs-data";
 import { DataHealthBadge } from "@/components/cricket/DataHealthBadge";
 import { fixtures, flagFor, formatStart } from "@/lib/cricket-data";
 import {
-  mockDeliveries,
   fixtureOfficials,
   officialById,
   officialRoleLabels,
@@ -82,10 +82,44 @@ export const Route = createFileRoute("/matches/$fixtureId")({
   component: MatchDetail,
 });
 
+type RawDelivery = {
+  ball: number; bowler: string; batsman: string;
+  runs: number; out: boolean; four: boolean; six: boolean;
+};
+
+/** Adapt the Cricsheet delivery shape to the renderer's contract. */
+const toDelivery = (d: RawDelivery, i: number): Delivery => ({
+  id: i,
+  fixture_id: 0,
+  ball: d.ball,
+  bowler_id: 0,
+  batsman_id: 0,
+  batsman_one_on_creeze_id: 0,
+  bowler: d.bowler,
+  batsman: d.batsman,
+  score: {
+    runs: d.runs, four: d.four, six: d.six, out: d.out,
+    bye: 0, leg_bye: 0, noball: 0, wide: 0,
+  },
+});
+
 function MatchDetail() {
   const { fixtureId } = Route.useParams();
   const fixture = fixtureById(Number(fixtureId));
   const [tab, setTab] = useState<(typeof tabs)[number]>("BALL BY BALL");
+  const [deliveries, setDeliveries] = useState<Delivery[] | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch(`/deliveries/${fixtureId}.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d: RawDelivery[]) => live && setDeliveries(d.map(toDelivery)))
+      .catch(() => live && setDeliveries([]));
+    return () => {
+      live = false;
+    };
+  }, [fixtureId]);
+
   if (!fixture) return null;
 
   const offs = fixtureOfficials[fixture.id];
@@ -154,11 +188,24 @@ function MatchDetail() {
         </div>
       </header>
 
+      <div className="sticky-score hidden md:block">
+        <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-2.5 text-navy-foreground">
+          <span className="caps text-[0.6rem] font-bold opacity-70">{fixture.type}</span>
+          {[fixture.localteam, fixture.visitorteam].map((t) => (
+            <span key={t.code} className="caps flex items-center gap-2 text-[0.7rem]">
+              <span className="font-bold">{t.code}</span>
+              <span className="nums font-semibold">{t.score ?? "—"}</span>
+            </span>
+          ))}
+          <span className="caps ml-auto text-[0.55rem] opacity-60">{fixture.note ?? "In progress"}</span>
+        </div>
+      </div>
+
       <section className="mx-auto max-w-4xl px-4 py-6">
         <DataHealthBadge entityKey={`fixture-${fixture.id}`} />
 
         <div className="mt-4">
-          {tab === "BALL BY BALL" && <BallTimeline deliveries={mockDeliveries} />}
+          {tab === "BALL BY BALL" && <BallTimeline deliveries={deliveries ?? []} />}
           {tab === "PARTNERSHIPS" && <PartnershipsTab items={mockPartnerships} />}
           {tab === "OFFICIALS" && (
             <div className="grid gap-3 sm:grid-cols-2">

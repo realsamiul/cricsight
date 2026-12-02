@@ -3,8 +3,8 @@ import { useState } from "react";
 import { PageHeader } from "@/components/cricket/PageHeader";
 import { flagFor, rankings, teamById } from "@/lib/cricket-data";
 
-const title = "ICC Team Rankings";
-const description = "Men's team rankings by format: position, rating, matches and points.";
+const title = "Team Ratings";
+const description = "Elo ratings computed from every completed international in the archive — Test, ODI and T20I.";
 const formats = [
   { key: "test", label: "Test" },
   { key: "odi", label: "ODI" },
@@ -51,7 +51,7 @@ function RankingsPage() {
 
       <section className="mx-auto max-w-4xl px-4 py-6">
         <p className="caps text-[0.6rem] text-muted-foreground">
-          rankings/{format}_men_latest.json
+          Elo · computed from {rows.reduce((a, r) => a + r.matches, 0).toLocaleString()} matches · Cricsheet
         </p>
         <div className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
           <table className="w-full text-sm">

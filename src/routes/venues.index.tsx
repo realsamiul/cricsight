@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Lightbulb, MapPin, Users } from "lucide-react";
 import { PageHeader } from "@/components/cricket/PageHeader";
-import { countries, mockVenues as venues } from "@/lib/gcs-data";
+import { venueImage, venues } from "@/lib/venues";
 
 const title = "Venues";
-const description = "Stadium details, capacity, floodlights and pitch profiles.";
+const description = "Every ground in the archive — match counts, location and live conditions.";
 
 export const Route = createFileRoute("/venues/")({
   head: () => ({
@@ -27,7 +27,6 @@ function VenuesIndex() {
 
       <section className="mx-auto grid max-w-5xl gap-3 px-4 py-6 sm:grid-cols-2">
         {venues.map((v) => {
-          const c = countries[v.country_id];
           return (
             <Link
               key={v.id}
@@ -36,27 +35,25 @@ function VenuesIndex() {
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div className="relative h-32 bg-navy">
-                {v.image_path ? (
+                {(
                   <img
-                    src={v.image_path}
-                    alt={`${v.name} stadium`}
+                    src={venueImage(v.name)}
+                    alt={`${v.name}`}
                     loading="lazy"
                     className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                   />
-                ) : (
-                  <StadiumPlaceholder />
                 )}
               </div>
               <div className="p-4">
                 <h2 className="caps text-sm font-semibold text-card-foreground">{v.name}</h2>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5" />
-                  {v.city} · {c?.flag} {c?.name}
+                  {v.city}{v.country ? ` · ${v.country}` : ""}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2 text-[0.6rem]">
                   <span className="caps flex items-center gap-1 rounded-md bg-secondary px-2 py-1 font-semibold text-secondary-foreground">
                     <Users className="h-3 w-3" />
-                    {v.capacity ? v.capacity.toLocaleString() : "N/A"}
+                    {v.matches} matches
                   </span>
                   {v.floodlight && (
                     <span className="caps flex items-center gap-1 rounded-md bg-strike px-2 py-1 font-bold text-navy">

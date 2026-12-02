@@ -3,16 +3,14 @@ import { CalendarDays, Lightbulb, MapPin, Users } from "lucide-react";
 import { DataHealthBadge } from "@/components/cricket/DataHealthBadge";
 import { StadiumPlaceholder } from "@/routes/venues.index";
 import {
-  countries,
   fixtureOfficials,
   officialById,
   officialRoleLabels,
-  mockVenues as venues,
   type OfficialRole,
 } from "@/lib/gcs-data";
 import { fixtures } from "@/lib/cricket-data";
-
-const venueById = (id: number) => venues.find((v) => v.id === id);
+import { describeWeather, hasCoords, venueById, weatherDemo } from "@/lib/venues";
+import { Cloud, CloudRain, Sun } from "lucide-react";
 
 export const Route = createFileRoute("/venues/$venueId")({
   head: ({ params }) => {
@@ -75,16 +73,16 @@ function VenueDetail() {
   const venue = venueById(Number(venueId));
   if (!venue) return null;
 
-  const country = countries[venue.country_id];
   const here = fixtures.filter((f) => f.venue?.name === venue.name);
+  const wx = venue.name === weatherDemo.venue ? weatherDemo : null;
+  const cond = wx ? describeWeather(wx.data.current.weather_code) : null;
+  const WIcon = cond ? { sun: Sun, cloud: Cloud, rain: CloudRain }[cond.icon] : null;
 
   const meta: [string, string][] = [
-    ["Country", `${country?.flag ?? "🏳️"} ${country?.name ?? "Unknown"}`],
-    ["City", venue.city],
-    ["Capacity", venue.capacity ? venue.capacity.toLocaleString() : "N/A"],
-    ["Floodlight", venue.floodlight ? "Yes" : "No"],
-    ["Opened", venue.opened ? String(venue.opened) : "N/A"],
-    ["Ends", venue.ends ?? "N/A"],
+    ["Country", venue.country ?? "Unknown"],
+    ["City", venue.city || "—"],
+    ["Matches", String(venue.matches)],
+    ["Coordinates", hasCoords(venue) ? `${venue.latitude?.toFixed(2)}, ${venue.longitude?.toFixed(2)}` : "—"],
   ];
 
   return (
@@ -108,17 +106,17 @@ function VenueDetail() {
           <h1 className="caps mt-2 text-3xl font-bold sm:text-4xl">{venue.name}</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm opacity-75">
             <MapPin className="h-4 w-4" />
-            {venue.city} · {country?.flag} {country?.name}
+            {venue.city}{venue.country ? ` · ${venue.country}` : ""}
           </p>
           <div className="mt-3 flex flex-wrap gap-2 text-[0.6rem]">
             <span className="caps flex items-center gap-1 rounded-md bg-navy-foreground/15 px-2 py-1 font-semibold">
               <Users className="h-3 w-3" />
-              Capacity {venue.capacity ? venue.capacity.toLocaleString() : "N/A"}
+              {venue.matches} matches
             </span>
-            {venue.floodlight && (
+            {wx && WIcon && cond && (
               <span className="caps flex items-center gap-1 rounded-md bg-strike px-2 py-1 font-bold text-navy">
-                <Lightbulb className="h-3 w-3" />
-                Floodlights
+                <WIcon className="h-3 w-3" />
+                {Math.round(wx.data.current.temperature_2m)}°C · {cond.label}
               </span>
             )}
           </div>
@@ -138,11 +136,26 @@ function VenueDetail() {
           ))}
         </dl>
 
-        {venue.pitch && (
-          <p className="mt-4 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-            <span className="caps mr-2 text-[0.6rem] font-bold text-card-foreground">Pitch</span>
-            {venue.pitch}
-          </p>
+        {wx && (
+          <div className="mt-4 rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between">
+              <p className="caps text-[0.6rem] font-bold text-card-foreground">Conditions now</p>
+              <p className="caps text-[0.55rem] text-muted-foreground">Open-Meteo</p>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                ["Temp", `${Math.round(wx.data.current.temperature_2m)}°C`],
+                ["Wind", `${Math.round(wx.data.current.wind_speed_10m)} km/h`],
+                ["Rain now", `${wx.data.current.precipitation} mm`],
+                ["Rain chance", `${wx.data.daily.precipitation_probability_max?.[0] ?? 0}%`],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <p className="caps text-[0.5rem] text-muted-foreground">{k}</p>
+                  <p className="mt-0.5 text-lg font-semibold tabular-nums text-card-foreground">{v}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
         <h2 className="caps mt-8 text-sm font-bold text-foreground">Fixtures at this ground</h2>

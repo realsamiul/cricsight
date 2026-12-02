@@ -82,7 +82,7 @@ export function BallTimeline({ deliveries }: { deliveries: Delivery[] }) {
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5">
                             <span className="caps truncate text-xs font-semibold text-card-foreground">
-                              {ballPlayers[b.batsman_id]}
+                              {b.batsman ?? ballPlayers[b.batsman_id]}
                             </span>
                             {onCrease && (
                               <span
@@ -95,11 +95,11 @@ export function BallTimeline({ deliveries }: { deliveries: Delivery[] }) {
                           </span>
                           <span className="block truncate text-[0.7rem] text-muted-foreground">
                             {b.score.name ??
-                              `${ballPlayers[b.bowler_id]} to ${ballPlayers[b.batsman_id]}`}
+                              `${b.bowler ?? ballPlayers[b.bowler_id]} to ${b.batsman ?? ballPlayers[b.batsman_id]}`}
                           </span>
                         </span>
                         <span className="caps ml-auto shrink-0 text-[0.6rem] text-muted-foreground">
-                          {ballPlayers[b.bowler_id]}
+                          {b.bowler ?? ballPlayers[b.bowler_id]}
                         </span>
                       </li>
                     );

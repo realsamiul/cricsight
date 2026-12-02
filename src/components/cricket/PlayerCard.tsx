@@ -3,7 +3,20 @@ import { PlayerAvatar } from "@/components/scorecard/PlayerAvatar";
 import type { Player } from "@/lib/cricket-types";
 import { ageFrom, battingHand, flagFor, groupName, teamForPlayer } from "@/lib/cricket-data";
 
-export function PlayerCard({ player }: { player: Player }) {
+type PlayerLike = {
+  id: number;
+  fullname: string;
+  firstname: string;
+  lastname: string;
+  position: { name: string };
+  dateofbirth: string | null;
+  battingstyle: string | null;
+  bowlingstyle: string | null;
+  image_path: string | null;
+  team?: string | null;
+};
+
+export function PlayerCard({ player }: { player: PlayerLike }) {
   return (
     <Link
       to="/players/$playerId"
@@ -16,7 +29,7 @@ export function PlayerCard({ player }: { player: Player }) {
           {player.firstname} {player.lastname}
         </p>
         <p className="mt-0.5 text-[0.7rem] text-muted-foreground">
-          {groupName(player.position.name)} · {ageFrom(player.dateofbirth)} yrs
+          {groupName(player.position.name)}{ageFrom(player.dateofbirth) ? ` · ${ageFrom(player.dateofbirth)} yrs` : ""}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           <BattingPill style={battingHand(player.battingstyle)} />

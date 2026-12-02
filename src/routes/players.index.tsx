@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/cricket/PageHeader";
 import { PlayerCard } from "@/components/cricket/PlayerCard";
-import { groupName, players } from "@/lib/cricket-data";
+import { groupName } from "@/lib/cricket-data";
+import { getPlayers, type PlayerListItem } from "@/lib/api/players";
 
 const title = "Players";
-const description = "Career dashboards for batters, all-rounders and bowlers.";
+const description = "Career dashboards for batters, all-rounders and bowlers — compiled from every match in the archive.";
 const groups = ["Batters", "All-rounders", "Bowlers"] as const;
 
 export const Route = createFileRoute("/players/")({
@@ -17,35 +18,20 @@ export const Route = createFileRoute("/players/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://architect-ai-ui.lovable.app/players" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Cricket players",
-          itemListElement: players.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: p.fullname,
-            url: `https://architect-ai-ui.lovable.app/players/${p.id}`,
-          })),
-        }),
-      },
-    ],
   }),
 
+  loader: () => ({ players: getPlayers() }),
   component: PlayersIndex,
 });
 
 function PlayersIndex() {
+  const { players } = Route.useLoaderData() as { players: PlayerListItem[] };
   return (
     <main className="min-h-screen bg-background pb-32">
       <PageHeader eyebrow="Category 01" title={title} blurb={description} />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
         {groups.map((g) => {
-          const list = players.filter((p) => groupName(p.position.name) === g);
+          const list = players.filter((p) => groupName(p.position_name) === g);
           if (!list.length) return null;
           return (
             <section key={g}>

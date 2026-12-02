@@ -194,6 +194,33 @@
   letter-spacing: 0.08em;
 }
 
+/* Every score, over and stat uses tabular figures so digits never jitter. */
+@utility nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Sticky score header: stays readable while the scorecard scrolls. */
+@utility sticky-score {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--navy) 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Textured charcoal surfaces --------------------------------------------- */
 @utility textured {
   position: relative;

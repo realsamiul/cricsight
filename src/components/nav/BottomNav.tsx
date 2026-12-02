@@ -2,7 +2,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, PlaySquare, Send, Search, User } from "lucide-react";
 import { useState } from "react";
 import { OverlayMenu } from "./OverlayMenu";
-import { useAuth } from "@/hooks/useAuth";
 
 const items = [
   { to: "/", icon: Home, label: "Feed" },
@@ -13,7 +12,6 @@ const items = [
 
 export function BottomNav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // slot order: 0 feed, 1 reels, 2 menu trigger, 3 search, 4 profile
@@ -62,19 +60,8 @@ export function BottomNav() {
           <Link to="/search" aria-label="Search" className={iconClass}>
             <Search className="h-6 w-6" />
           </Link>
-          <Link to="/profile" aria-label={user ? "Your profile" : "Sign in"} className={iconClass}>
-            <span className="relative">
-              {user ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[0.55rem] font-bold text-white">
-                  {(user.email ?? "?").slice(0, 2).toUpperCase()}
-                </span>
-              ) : (
-                <User className="h-6 w-6" />
-              )}
-              {!user && (
-                <span className="absolute -bottom-0.5 -right-1 h-2 w-2 rounded-full bg-crimson ring-2 ring-black/40" />
-              )}
-            </span>
+          <Link to="/profile" aria-label="Profile" className={iconClass}>
+            <User className="h-6 w-6" />
           </Link>
 
         </nav>

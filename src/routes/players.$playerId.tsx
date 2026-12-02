@@ -1,24 +1,26 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import type { CareerRow } from "@/lib/cricket-types";
+import type { CareerRow, Player } from "@/lib/cricket-types";
 import { PlayerAvatar } from "@/components/scorecard/PlayerAvatar";
 import { BattingPill } from "@/components/cricket/PlayerCard";
 import {
   ageFrom,
+  teamForPlayer,
   battingHand,
   flagFor,
   groupName,
   hasCareer,
-  playerById,
   resolvedBattingAverage,
-  teamForPlayer,
 } from "@/lib/cricket-data";
+import { resolvePlayer } from "@/lib/api/players";
+
+export const BAN_TEAM = { code: "BAN", name: "Bangladesh" };
 
 export const Route = createFileRoute("/players/$playerId")({
-  head: ({ params }) => {
-    const p = playerById(Number(params.playerId));
+  head: (ctx) => {
+    const p = (ctx.loaderData as { player: Player } | undefined)?.player;
     const title = p ? `${p.fullname} — Career Dashboard` : "Player — Cricket Match Centre";
     const description = p
-      ? `${p.fullname}: ${groupName(p.position.name)} for ${teamForPlayer(p)?.name ?? "—"}. Multi-format career batting and bowling aggregates.`
+      ? `${p.fullname}: ${groupName(p.position.name)}. Multi-format career batting and bowling aggregates.`
       : "Player career dashboard.";
     return {
       meta: [
@@ -31,12 +33,7 @@ export const Route = createFileRoute("/players/$playerId")({
         ...(p ? [] : [{ name: "robots", content: "noindex" }]),
       ],
       links: p
-        ? [
-            {
-              rel: "canonical",
-              href: `https://architect-ai-ui.lovable.app/players/${params.playerId}`,
-            },
-          ]
+        ? [{ rel: "canonical", href: `https://monarqlabs.com/players/${p._canonical_id ?? p.id}` }]
         : [],
       scripts: p
         ? [
@@ -48,7 +45,7 @@ export const Route = createFileRoute("/players/$playerId")({
                 name: p.fullname,
                 jobTitle: p.position.name,
                 ...(p.image_path ? { image: p.image_path } : {}),
-                affiliation: { "@type": "SportsTeam", name: teamForPlayer(p)?.name ?? "Unknown" },
+                affiliation: { "@type": "SportsTeam", name: teamForPlayer(p)?.name ?? "International" },
               }),
             },
           ]
@@ -56,8 +53,8 @@ export const Route = createFileRoute("/players/$playerId")({
     };
   },
 
-  loader: ({ params }) => {
-    const player = playerById(Number(params.playerId));
+  loader: async ({ params }) => {
+    const player = resolvePlayer(params.playerId);
     if (!player) throw notFound();
     return { player };
   },
@@ -85,9 +82,9 @@ const cellValue = (row: CareerRow, key: (typeof cols)[number][1]): number => {
 };
 
 function PlayerProfile() {
-  const { playerId } = Route.useParams();
-  const player = playerById(Number(playerId));
-  if (!player) return null;
+  const { player } = Route.useLoaderData() as { player: Player };
+  const resolved = teamForPlayer(player);
+  const team = resolved ?? { code: "ICC", name: "International" };
 
 
   return (
@@ -97,7 +94,7 @@ function PlayerProfile() {
           aria-hidden
           className="pointer-events-none absolute -right-6 top-2 select-none font-logo text-[6rem] leading-none text-navy-foreground/5 sm:text-[9rem]"
         >
-          {teamForPlayer(player)?.code ?? ""}
+          {team.code}
         </span>
 
         <Link to="/teams" className="caps text-[0.65rem] opacity-60 hover:opacity-100">
@@ -119,9 +116,9 @@ function PlayerProfile() {
             </h1>
             <p className="mt-1 flex items-center gap-2 text-xs opacity-70">
               <span aria-hidden className="text-base">
-                {flagFor(teamForPlayer(player)?.code ?? "")}
+                {flagFor(team.code)}
               </span>
-              {teamForPlayer(player)?.name ?? "—"} · {teamForPlayer(player)?.code ?? ""}
+              {team.name} · {team.code}
             </p>
           </div>
         </div>
@@ -134,7 +131,7 @@ function PlayerProfile() {
             </span>
           )}
           <span className="caps rounded-md bg-navy-foreground/12 px-2 py-0.5 text-[0.55rem] font-semibold">
-            {player.dateofbirth} · {ageFrom(player.dateofbirth)} yrs
+            {[player.dateofbirth, ageFrom(player.dateofbirth) ? `${ageFrom(player.dateofbirth)} yrs` : null].filter(Boolean).join(" · ") || "Career totals"}
           </span>
         </div>
       </header>

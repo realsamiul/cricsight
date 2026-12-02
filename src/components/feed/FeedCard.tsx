@@ -82,25 +82,15 @@ export function FeedCard({
             </div>
 
             <div className="ml-auto flex items-center gap-2">
-              {canSave ? (
-                <button
-                  type="button"
-                  onClick={() => onToggleSave(item)}
-                  aria-pressed={saved}
-                  aria-label={saved ? "Remove bookmark" : "Bookmark this"}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-200 hover:bg-white/25 active:scale-90"
-                >
-                  {saved ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
-                </button>
-              ) : (
-                <Link
-                  to="/auth" search={{ next: undefined }}
-                  aria-label="Sign in to bookmark"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-200 hover:bg-white/25 active:scale-90"
-                >
-                  <Bookmark className="h-5 w-5" />
-                </Link>
-              )}
+              <button
+                type="button"
+                onClick={() => onToggleSave(item)}
+                aria-pressed={saved}
+                aria-label={saved ? "Remove bookmark" : "Bookmark this"}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-200 hover:bg-white/25 active:scale-90"
+              >
+                {saved ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
+              </button>
 
               <a
                 href={item.url}

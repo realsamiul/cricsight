@@ -3,8 +3,7 @@ import { useMemo, useState } from "react";
 import { ChevronUp } from "lucide-react";
 import { FeedCard } from "@/components/feed/FeedCard";
 import { feedFilters, feedItems, type FeedFilterId } from "@/lib/feed-data";
-import { useAuth } from "@/hooks/useAuth";
-import { useBookmarks } from "@/hooks/useUserData";
+import { useBookmarks } from "@/hooks/useBookmarks";
 
 const title = "Reels";
 const description =
@@ -26,8 +25,7 @@ export const Route = createFileRoute("/reels")({
 
 function ReelsPage() {
   const [filter, setFilter] = useState<FeedFilterId>("all");
-  const { user } = useAuth();
-  const { toggle, isSaved } = useBookmarks(user?.id);
+  const { toggle, isSaved } = useBookmarks();
 
   const items = useMemo(
     () => (filter === "all" ? feedItems : feedItems.filter((i) => i.kind === filter)),
@@ -39,14 +37,6 @@ function ReelsPage() {
       <header className="absolute inset-x-0 top-0 z-20 flex flex-col gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-8 pt-5">
         <div className="flex items-center gap-3">
           <h1 className="font-logo text-sm tracking-widest text-white">CRICKET REELS</h1>
-          {!user && (
-            <Link
-              to="/auth" search={{ next: undefined }}
-              className="caps ml-auto rounded-full border border-white/25 px-3 py-1.5 text-[0.6rem] font-semibold text-white/85"
-            >
-              Sign in to save
-            </Link>
-          )}
         </div>
 
         <div className="no-scrollbar flex gap-2 overflow-x-auto">
@@ -77,7 +67,7 @@ function ReelsPage() {
             <FeedCard
               item={item}
               saved={isSaved(item.id)}
-              canSave={Boolean(user)}
+              canSave={false}
               onToggleSave={toggle}
             />
           </div>

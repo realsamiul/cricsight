@@ -17,6 +17,8 @@ export type Delivery = {
   bowler_id: number;
   batsman_id: number;
   batsman_one_on_creeze_id: number; // W6: source typo — kept
+  batsman?: string;
+  bowler?: string;
   score: {
     runs: number;
     four: boolean;
