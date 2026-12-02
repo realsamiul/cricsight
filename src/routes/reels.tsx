@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ChevronUp } from "lucide-react";
 import { FeedCard } from "@/components/feed/FeedCard";
-import { feedFilters, feedItems, type FeedFilterId } from "@/lib/feed-data";
+import { feedFilters, feedItems } from "@/lib/feed-data";
 import { useBookmarks } from "@/hooks/useBookmarks";
 
 const title = "Reels";
@@ -24,11 +24,14 @@ export const Route = createFileRoute("/reels")({
 });
 
 function ReelsPage() {
-  const [filter, setFilter] = useState<FeedFilterId>("all");
+  const [filter, setFilter] = useState<string>("all");
   const { toggle, isSaved } = useBookmarks();
 
   const items = useMemo(
-    () => (filter === "all" ? feedItems : feedItems.filter((i) => i.kind === filter)),
+    () =>
+      filter === "all"
+        ? feedItems
+        : feedItems.filter((i) => i.type === filter),
     [filter],
   );
 

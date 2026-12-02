@@ -19,6 +19,8 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StandingsRouteImport } from './routes/standings'
 import { Route as TeamsRouteImport } from './routes/teams'
+import { Route as ApiLiveRouteImport } from './routes/api/live'
+import { Route as LiveFixtureIdRouteImport } from './routes/live.$fixtureId'
 import { Route as MatchesIndexRouteImport } from './routes/matches.index'
 import { Route as MatchesFixtureIdRouteImport } from './routes/matches.$fixtureId'
 import { Route as PlayersIndexRouteImport } from './routes/players.index'
@@ -76,6 +78,16 @@ const TeamsRoute = TeamsRouteImport.update({
   path: '/teams',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLiveRoute = ApiLiveRouteImport.update({
+  id: '/api/live',
+  path: '/api/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveFixtureIdRoute = LiveFixtureIdRouteImport.update({
+  id: '/live/$fixtureId',
+  path: '/live/$fixtureId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MatchesIndexRoute = MatchesIndexRouteImport.update({
   id: '/matches/',
   path: '/matches/',
@@ -118,6 +130,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/api/live': typeof ApiLiveRoute
+  '/live/$fixtureId': typeof LiveFixtureIdRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
@@ -136,6 +150,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/api/live': typeof ApiLiveRoute
+  '/live/$fixtureId': typeof LiveFixtureIdRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
@@ -155,6 +171,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/standings': typeof StandingsRoute
   '/teams': typeof TeamsRoute
+  '/api/live': typeof ApiLiveRoute
+  '/live/$fixtureId': typeof LiveFixtureIdRoute
   '/matches/$fixtureId': typeof MatchesFixtureIdRoute
   '/players/$playerId': typeof PlayersPlayerIdRoute
   '/venues/$venueId': typeof VenuesVenueIdRoute
@@ -175,6 +193,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/standings'
     | '/teams'
+    | '/api/live'
+    | '/live/$fixtureId'
     | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
@@ -193,6 +213,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/standings'
     | '/teams'
+    | '/api/live'
+    | '/live/$fixtureId'
     | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
@@ -211,6 +233,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/standings'
     | '/teams'
+    | '/api/live'
+    | '/live/$fixtureId'
     | '/matches/$fixtureId'
     | '/players/$playerId'
     | '/venues/$venueId'
@@ -230,6 +254,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StandingsRoute: typeof StandingsRoute
   TeamsRoute: typeof TeamsRoute
+  ApiLiveRoute: typeof ApiLiveRoute
+  LiveFixtureIdRoute: typeof LiveFixtureIdRoute
   MatchesFixtureIdRoute: typeof MatchesFixtureIdRoute
   PlayersPlayerIdRoute: typeof PlayersPlayerIdRoute
   VenuesVenueIdRoute: typeof VenuesVenueIdRoute
@@ -310,6 +336,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/live': {
+      id: '/api/live'
+      path: '/api/live'
+      fullPath: '/api/live'
+      preLoaderRoute: typeof ApiLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live/$fixtureId': {
+      id: '/live/$fixtureId'
+      path: '/live/$fixtureId'
+      fullPath: '/live/$fixtureId'
+      preLoaderRoute: typeof LiveFixtureIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/matches/': {
       id: '/matches/'
       path: '/matches'
@@ -366,6 +406,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StandingsRoute: StandingsRoute,
   TeamsRoute: TeamsRoute,
+  ApiLiveRoute: ApiLiveRoute,
+  LiveFixtureIdRoute: LiveFixtureIdRoute,
   MatchesFixtureIdRoute: MatchesFixtureIdRoute,
   PlayersPlayerIdRoute: PlayersPlayerIdRoute,
   VenuesVenueIdRoute: VenuesVenueIdRoute,

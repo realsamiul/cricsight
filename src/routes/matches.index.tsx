@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader } from "@/components/cricket/PageHeader";
 import { MatchCard } from "@/components/cricket/MatchCard";
+import { LiveStrip } from "@/components/cricket/LiveStrip";
 import { fixtures } from "@/lib/cricket-data";
 import type { Fixture } from "@/lib/cricket-types";
 
@@ -46,6 +47,8 @@ function MatchesPage() {
           ))}
         </div>
       </PageHeader>
+
+      <LiveStrip />
 
       <div className="mx-auto grid max-w-5xl gap-3 px-4 py-6 sm:grid-cols-2">
         {list.map((f) => (
