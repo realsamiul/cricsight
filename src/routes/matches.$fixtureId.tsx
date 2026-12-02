@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapPin } from "lucide-react";
 import { BallTimeline } from "@/components/cricket/BallTimeline";
 import { PartnershipsTab } from "@/components/cricket/PartnershipsTab";
@@ -11,7 +11,7 @@ import {
   fixtureOfficials,
   officialById,
   officialRoleLabels,
-  mockPartnerships,
+  type Partnership,
   type OfficialRole,
 } from "@/lib/gcs-data";
 
@@ -108,6 +108,17 @@ function MatchDetail() {
   const fixture = fixtureById(Number(fixtureId));
   const [tab, setTab] = useState<(typeof tabs)[number]>("BALL BY BALL");
   const [deliveries, setDeliveries] = useState<Delivery[] | null>(null);
+
+  // Partnerships ship inline with the fixture; no extra request needed.
+  const partnerships: Partnership[] = useMemo(() => {
+    const bySb = (fixture as unknown as {
+      partnerships?: Record<string, Omit<Partnership, "id" | "fixture_id">[]>;
+    })?.partnerships;
+    if (!bySb) return [];
+    return Object.values(bySb)
+      .flat()
+      .map((p, i) => ({ ...p, id: i + 1, fixture_id: fixture?.id ?? 0 }));
+  }, [fixture]);
 
   useEffect(() => {
     let live = true;
@@ -206,7 +217,7 @@ function MatchDetail() {
 
         <div className="mt-4">
           {tab === "BALL BY BALL" && <BallTimeline deliveries={deliveries ?? []} />}
-          {tab === "PARTNERSHIPS" && <PartnershipsTab items={mockPartnerships} />}
+          {tab === "PARTNERSHIPS" && <PartnershipsTab items={partnerships} />}
           {tab === "OFFICIALS" && (
             <div className="grid gap-3 sm:grid-cols-2">
               {offs ? (

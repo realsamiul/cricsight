@@ -4,8 +4,10 @@ export function PartnershipsTab({ items }: { items: Partnership[] }) {
   return (
     <div className="space-y-3">
       {items.map((p) => {
-        const total = Math.max(p.batsman_one.runs + p.batsman_two.runs, 1);
-        const aPct = Math.round((p.batsman_one.runs / total) * 100);
+        const combined = p.batsman_one.runs + p.batsman_two.runs;
+        // A stand can be 0-0 (batters crossed on a wide, or a run-out at the
+        // non-striker's end). Show an even split rather than "100% to nobody".
+        const aPct = combined > 0 ? (p.batsman_one.runs / combined) * 100 : 50;
         const bPct = 100 - aPct;
 
         return (
@@ -44,10 +46,10 @@ export function PartnershipsTab({ items }: { items: Partnership[] }) {
 
             <div className="mt-2 flex items-baseline justify-between text-[0.7rem] text-muted-foreground">
               <span className="tabular-nums">
-                {p.batsman_one.runs} ({p.batsman_one.balls}) · {aPct}%
+                {p.batsman_one.runs} · {Math.round(aPct)}%
               </span>
               <span className="tabular-nums">
-                {bPct}% · {p.batsman_two.runs} ({p.batsman_two.balls})
+                {Math.round(bPct)}% · {p.batsman_two.runs}
               </span>
             </div>
           </article>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { collisionSuffix, mockRegistry } from "@/lib/gcs-data";
+import { searchEntities, toRegistryEntry, type SearchRow } from "@/lib/search";
 import type { RegistryEntry } from "@/lib/cricket-types";
 
 const entityRoute = (r: RegistryEntry): { to: string; params?: Record<string, string> } => {
@@ -11,7 +11,14 @@ const entityRoute = (r: RegistryEntry): { to: string; params?: Record<string, st
   return { to: "/officials" };
 };
 
-const subtitleOf = (r: RegistryEntry) => `${r.canonical_id} · sm ${r.ids.sportmonks}`;
+const subtitleOf = (r: RegistryEntry) => {
+  const hit = rowOf(r);
+  return hit ? hit.subtitle : r.canonical_id;
+};
+
+/** Look the display subtitle back up from the index row. */
+const rowOf = (r: RegistryEntry): SearchRow | undefined =>
+  searchEntities(r.name, 1).find((x) => x.canonical_id === r.canonical_id);
 
 const entityLabel: Record<RegistryEntry["entity"], string> = {
   player: "Player",
@@ -31,13 +38,20 @@ export function SearchDrawer({ open, onClose }: { open: boolean; onClose: () => 
   }, [open, onClose]);
 
   const results = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    if (!term) return mockRegistry;
-    return mockRegistry.filter(
-      (r) =>
-        r.name.toLowerCase().includes(term) ||
-        r.canonical_id.toLowerCase().includes(term),
-    );
+    const term = q.trim();
+    // Players dominate the index, so show a spread of entity types first.
+    const hits = searchEntities(term, 40);
+    const seen = new Set<string>();
+    const balanced: typeof hits = [];
+    for (const entity of ["player", "team", "venue"] as const) {
+      for (const h of hits.filter((x) => x.entity === entity).slice(0, 8)) {
+        if (!seen.has(h.canonical_id)) {
+          seen.add(h.canonical_id);
+          balanced.push(h);
+        }
+      }
+    }
+    return balanced.slice(0, 18).map(toRegistryEntry);
   }, [q]);
 
   return (
@@ -68,12 +82,12 @@ export function SearchDrawer({ open, onClose }: { open: boolean; onClose: () => 
         </header>
 
         <p className="caps px-4 pt-3 text-[0.55rem] text-muted-foreground">
-          id_registry.json · {results.length} match{results.length === 1 ? "" : "es"}
+          Cricsheet archive · {results.length} match{results.length === 1 ? "" : "es"}
         </p>
 
         <ul className="flex-1 overflow-y-auto px-2 pb-6 pt-2">
           {results.map((r) => {
-            const suffix = r.collided ? collisionSuffix(r.canonical_id) : "";
+            const suffix = "";
             const target = entityRoute(r);
             return (
               <li key={r.canonical_id}>

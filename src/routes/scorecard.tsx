@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { Trophy } from "lucide-react";
-import { innings, matchMeta } from "@/lib/scorecard-data";
+import { fixtures } from "@/lib/cricket-data";
+import { fixtureToScorecard } from "@/lib/scorecard-derive";
 import { InningsPanel } from "@/components/scorecard/InningsPanel";
 
 export const Route = createFileRoute("/scorecard")({
@@ -22,10 +24,41 @@ export const Route = createFileRoute("/scorecard")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    match: typeof search["match"] === "string" ? (search["match"] as string) : undefined,
+  }),
   component: ScorecardPage,
 });
 
 function ScorecardPage() {
+  const { match } = useSearch({ from: "/scorecard" });
+
+  // ?match=<fixtureId> picks a real match; otherwise use the most recent one
+  // that actually has a full scorecard to render.
+  const fixture = useMemo(
+    () =>
+      (match ? fixtures.find((f) => String(f.id) === String(match)) : undefined) ??
+      fixtures.find((f) => (f.scoreboards?.length ?? 0) >= 2) ??
+      fixtures[0],
+    [match],
+  );
+
+  if (!fixture) {
+    return (
+      <main className="mx-auto max-w-xl px-4 py-24 text-center">
+        <h1 className="text-2xl font-bold">No scorecard available</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Pick a match from the match list to see its full scorecard.
+        </p>
+        <Link to="/matches" className="mt-6 inline-block underline">
+          Browse matches
+        </Link>
+      </main>
+    );
+  }
+
+  const { matchMeta, innings } = fixtureToScorecard(fixture);
+
   return (
     <main className="min-h-screen bg-background pb-32">
       <header className="bg-navy text-navy-foreground">
@@ -53,6 +86,9 @@ function ScorecardPage() {
 
           <h1 className="caps mt-6 text-base font-bold sm:text-lg">{matchMeta.result}</h1>
           <p className="caps mt-2 text-[0.7rem] opacity-70">{matchMeta.toss}</p>
+          <p className="mt-2 text-[0.65rem] opacity-60">
+            {[matchMeta.venue, matchMeta.date].filter(Boolean).join(" · ")}
+          </p>
 
           <div className="mt-7 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-navy-foreground/15 bg-navy-foreground/10 px-4 py-4 text-left">
             <div className="flex min-w-0 items-center gap-3">
@@ -62,9 +98,13 @@ function ScorecardPage() {
                 <p className="caps truncate text-sm font-bold">{matchMeta.potm.name}</p>
               </div>
             </div>
-            <span className="shrink-0 text-lg font-bold tabular-nums">
-              {matchMeta.potm.figures}
-            </span>
+            <Link
+              to="/matches/$fixtureId"
+              params={{ fixtureId: String(fixture.id) }}
+              className="caps shrink-0 text-[0.6rem] font-semibold opacity-80 underline-offset-4 hover:underline"
+            >
+              Match centre →
+            </Link>
           </div>
         </div>
       </header>
