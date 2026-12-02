@@ -1,4 +1,5 @@
 import type { Batter, Bowler, Extras, FallOfWicket, Innings } from "@/lib/scorecard-types";
+import { runRate as rateFromOvers } from "@/lib/overs";
 
 /**
  * Sportmonks live fixture -> the same Innings shape the archive scorecard uses,
@@ -162,7 +163,7 @@ export function buildLiveScorecard(fixture: SmFixture) {
           over: b.fow_balls != null ? String(b.fow_balls) : "",
         }));
 
-      const oversNum = Number(board.overs || 0);
+
 
       return {
         id: board.scoreboard,
@@ -183,7 +184,7 @@ export function buildLiveScorecard(fixture: SmFixture) {
         score: boardScore,
         wickets: board.wickets,
         overs: String(board.overs),
-        runRate: oversNum > 0 ? boardScore / oversNum : 0,
+        runRate: rateFromOvers(boardScore, board.overs),
         boundaries4: batters.reduce((a, b) => a + b.four_x, 0),
         boundaries6: batters.reduce((a, b) => a + b.six_x, 0),
         batters,

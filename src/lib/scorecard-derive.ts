@@ -1,5 +1,6 @@
 import type { Fixture } from "@/lib/cricket-types";
 import type { Batter, Bowler, Extras, FallOfWicket, Innings } from "@/lib/scorecard-types";
+import { runRate as rateFromOvers } from "@/lib/overs";
 
 /**
  * Adapt a Cricsheet-derived fixture into the scorecard renderer's contract.
@@ -101,8 +102,8 @@ export function toInnings(fixture: Fixture, sb: "S1" | "S2" | "S3" | "S4"): Inni
     over: f.over,
   }));
 
-  const overs = Number(board.overs || 0);
-  const runRate = overs > 0 ? board.score / overs : 0;
+  // "19.4" is 19 overs + 4 balls, not 19.4 overs.
+  const runRate = rateFromOvers(board.score, board.overs);
 
   return {
     id: sb,
