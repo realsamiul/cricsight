@@ -28,6 +28,8 @@ export type FeedItem = {
   duration?: string;
   publishedAt: string;
   credit?: string;
+  /** Direct HLS stream (Dailymotion), used for autoplay playback. */
+  videoUrl?: string | null;
 };
 
 type FeedFile = { generatedAt: string; items: FeedItem[] };

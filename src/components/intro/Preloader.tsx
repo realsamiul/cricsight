@@ -1,18 +1,22 @@
 import { useEffect, useState } from "react";
 
-import f1 from "@/assets/intro/IMG_2707.jpg.asset.json";
-import f2 from "@/assets/intro/IMG_2708.jpg.asset.json";
-import f3 from "@/assets/intro/IMG_2770.jpg.asset.json";
-import f4 from "@/assets/intro/IMG_2772.jpg.asset.json";
-import f5 from "@/assets/intro/IMG_2773.jpg.asset.json";
 import { startCrowdAmbience } from "./crowd-audio";
 
+/**
+ * Self-hosted frames.
+ *
+ * These used to resolve to Lovable's asset service via
+ * `/__l5e/assets-v1/<uuid>/IMG_xxxx.jpg`, which 404s anywhere that isn't
+ * Lovable's platform — so the intro rendered as five blank panels.
+ * The files now live in `public/intro/` and load from our own origin.
+ * Credits: src/data/intro-credits.json (Unsplash licence).
+ */
 const FRAMES = [
-  { src: f3.url, caption: "Timber" },
-  { src: f2.url, caption: "Pace like fire" },
-  { src: f5.url, caption: "Ducked" },
-  { src: f4.url, caption: "Chin music" },
-  { src: f1.url, caption: "Front row seat" },
+  { src: "/intro/frame-0.jpg", caption: "Timber" },
+  { src: "/intro/frame-1.jpg", caption: "Pace like fire" },
+  { src: "/intro/frame-2.jpg", caption: "Ducked" },
+  { src: "/intro/frame-3.jpg", caption: "Chin music" },
+  { src: "/intro/frame-4.jpg", caption: "Front row seat" },
 ];
 
 const FRAME_MS = 420;
